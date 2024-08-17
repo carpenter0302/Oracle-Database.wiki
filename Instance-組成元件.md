@@ -4,3 +4,5 @@
 2. Large Pool : 能幫助DB管理大量的記憶體分配，尤其是備份/還原。
 3. Buffer Cache : 佔有最大的記憶體空間，負責存放暫時從資料檔案讀取的資料，能加速input/output。
 4. Redo Log Buffer : Redo Logs 是DB變動更改的資訊，也就是當執行update/insert/delete時，DB會將這些操作生成相對應的log，藉此保障一致性。當DB有操作變動時，這些操作就會被寫入 Redo Log Buffer 中。
+* background process會互相協調合作管理DB各個面向，確保運作正常
+1. Process Monitor : 
