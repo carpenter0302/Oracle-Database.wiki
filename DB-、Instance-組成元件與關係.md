@@ -2,7 +2,7 @@
 * 一個DB，可以被一個或是多個Instance來管理。
 * 一個Instance，不能管理多個DB。
 * 一個主機，可以安裝一個或是多個Instance。
-## Instance 由 SGA(System Global Area)和 background process 後臺運作程式，所共同組成 
+## Instance 組成元件由 SGA(System Global Area)和 background process 後臺運作程式，所共同組成 
 ### * SGA負責管理控制和儲存共享資料的重要記憶體區域，以下為它的重要元件和功用
 1. Shared Pool : 儲存共享SQL以及PL/SQL(ex:搜尋的執行計畫)，所以當執行重複的搜尋時，DB可以在這裡迅速取得執行計畫。
 2. Large Pool : 能幫助DB管理大量的記憶體分配，尤其是備份/還原。
@@ -14,3 +14,8 @@
 3. Database Writer : 定期將Buffer Cache暫存的資料寫入磁碟裡的資料檔案。
 4. Log Writer : 將重做的DB活動紀錄從Redo Log Buffer寫入磁碟裡的重做日誌紀錄檔案。
 5. Checkpoint : 向Database Writer發出信號，使Database Writer寫入磁碟裡，頻率越高代表Instance復原時間會越短。
+## DB 組成元件由以下三個所組成
+1. Data Files : 
+2. Control Files : 
+3. Online Redo Log : 
+
