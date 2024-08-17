@@ -4,4 +4,4 @@
 2. Large Pool : 能幫助DB管理大量的記憶體分配，尤其是備份/還原。
 3. Buffer Cache : 佔有最大的記憶體空間，負責存放暫時從資料檔案讀取的資料，能加速input/output。
 4. Redo Log Buffer : 
-`Redo Log`
+Redo Log 
