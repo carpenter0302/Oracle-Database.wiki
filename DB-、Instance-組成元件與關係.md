@@ -16,6 +16,6 @@
 5. Checkpoint : 向 Database Writer 發出信號，使 Database Writer 寫入磁碟裡，頻率越高代表 Instance 復原時間會越短。
 ## DB 組成元件由以下三個所組成
 1. Data Files : 存在 OS 上的實體檔案，有 table、index、views、sequences、function 和 triggers，檔案不會因主機重啟而消失
-2. Control Files : 
+2. Control Files : 詳細記錄 DB 的重要資訊(ex:DB名稱、建立的時間、各個 Files 的名稱和位置)，
 3. Online Redo Log : 
 
