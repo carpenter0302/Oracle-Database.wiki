@@ -1,3 +1,7 @@
+## Instance 和 DB 的關係
+* 一個DB，可以被一個或是多個Instance來管理。
+* 一個Instance，不能管理多個DB。
+* 一個主機，可以安裝一個或是多個Instance。
 ## Instance 由 SGA(System Global Area)和 background process 後臺運作程式，所共同組成 
 ### * SGA負責管理控制和儲存共享資料的重要記憶體區域，以下為它的重要元件和功用
 1. Shared Pool : 儲存共享SQL以及PL/SQL(ex:搜尋的執行計畫)，所以當執行重複的搜尋時，DB可以在這裡迅速取得執行計畫。
