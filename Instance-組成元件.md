@@ -1,5 +1,5 @@
 ### Instance 由 SGA(System Global Area)和 background process 後臺運作程式，所共同組成 
-* SGA負責管理控制和儲存共享資料，以下為它的重要元件和功用
+* SGA負責管理控制和儲存共享資料的重要記憶體區域，以下為它的重要元件和功用
 1. Shared Pool : 儲存共享SQL以及PL/SQL(ex:搜尋的執行計畫)，所以當執行重複的搜尋時，DB可以在這裡迅速取得執行計畫。
 2. Large Pool : 能幫助DB管理大量的記憶體分配，尤其是備份/還原。
 3. Buffer Cache : 佔有最大的記憶體空間，負責存放暫時從資料檔案讀取的資料，能加速input/output。
