@@ -15,7 +15,7 @@
 4. Log Writer : 將重做的 DB 活動紀錄從 Redo Log Buffer 寫入磁碟裡的 Online Redo Log。
 5. Checkpoint : 向 Database Writer 發出信號，使 Database Writer 寫入磁碟裡，頻率越高代表 Instance 復原時間會越短。
 ## DB 組成元件由以下三個所組成
-1. Data Files : 
+1. Data Files : 存在 OS 上的實體檔案，有 table、index、views、sequences、function 和 triggers，
 2. Control Files : 
 3. Online Redo Log : 
 
