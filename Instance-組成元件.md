@@ -1,8 +1,8 @@
-### Instance 由 SGA(System Global Area)和 background process 後臺運作程式，所共同組成 
-* SGA負責管理控制和儲存共享資料的重要記憶體區域，以下為它的重要元件和功用
+## Instance 由 SGA(System Global Area)和 background process 後臺運作程式，所共同組成 
+### * SGA負責管理控制和儲存共享資料的重要記憶體區域，以下為它的重要元件和功用
 1. Shared Pool : 儲存共享SQL以及PL/SQL(ex:搜尋的執行計畫)，所以當執行重複的搜尋時，DB可以在這裡迅速取得執行計畫。
 2. Large Pool : 能幫助DB管理大量的記憶體分配，尤其是備份/還原。
 3. Buffer Cache : 佔有最大的記憶體空間，負責存放暫時從資料檔案讀取的資料，能加速input/output。
 4. Redo Log Buffer : Redo Logs 是DB變動更改的資訊，也就是當執行update/insert/delete時，DB會將這些操作生成相對應的log，藉此保障一致性。當DB有操作變動時，這些操作就會被寫入 Redo Log Buffer 中。
-* background process會互相協調合作管理DB各個面向，確保運作正常
+### * background process會互相協調合作管理DB各個面向，確保運作正常
 1. Process Monitor : 
