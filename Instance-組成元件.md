@@ -5,4 +5,5 @@
 3. Buffer Cache : 佔有最大的記憶體空間，負責存放暫時從資料檔案讀取的資料，能加速input/output。
 4. Redo Log Buffer : Redo Logs 是DB變動更改的資訊，也就是當執行update/insert/delete時，DB會將這些操作生成相對應的log，藉此保障一致性。當DB有操作變動時，這些操作就會被寫入 Redo Log Buffer 中。
 ### * background process會互相協調合作管理DB各個面向，確保運作正常
-1. Process Monitor : 
+1. Process Monitor : 程序執行失敗時，負責復原程序且會清理與失敗程序相關的記憶體空間。以及解鎖物件上鎖的情況。
+2. System Monitor : 
