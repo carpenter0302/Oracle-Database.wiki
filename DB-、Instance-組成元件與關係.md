@@ -11,8 +11,8 @@
 ### * background process會互相協調合作管理DB各個面向，確保運作正常
 1. Process Monitor : 程序執行失敗時，負責復原程序且會清理與失敗程序相關的記憶體空間。以及解鎖物件上鎖的情況。
 2. System Monitor : DB故障時，執行Instance的復原，也會清理與失敗程序相關的記憶體空間和CPU資源。
-3. Database Writer : 定期將Buffer Cache暫存的資料寫入磁碟裡的資料檔案。
-4. Log Writer : 將重做的DB活動紀錄從Redo Log Buffer寫入磁碟裡的重做日誌紀錄檔案。
+3. Database Writer : 定期將 Buffer Cache 暫存的資料寫入磁碟裡的 Data Files。
+4. Log Writer : 將重做的DB活動紀錄從 Redo Log Buffer 寫入磁碟裡的 Online Redo Log。
 5. Checkpoint : 向Database Writer發出信號，使Database Writer寫入磁碟裡，頻率越高代表Instance復原時間會越短。
 ## DB 組成元件由以下三個所組成
 1. Data Files : 
