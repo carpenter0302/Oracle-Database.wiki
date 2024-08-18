@@ -1,1 +1,1 @@
-565
+DBA最常使用的帳戶有SYS、SYSTEM
