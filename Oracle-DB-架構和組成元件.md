@@ -8,7 +8,7 @@
 2. Large Pool : 能幫助DB管理大量的記憶體分配，尤其是備份/還原。
 3. Buffer Cache : 佔有最大的記憶體空間，負責存放暫時從資料檔案讀取的資料，能加速 input/output。
 4. Redo Log Buffer : Redo Logs 是 DB 變動更改的資訊，也就是當執行 update/insert/delete 時，DB會將這些操作生成相對應的log，藉此保障一致性。當DB有操作變動時，這些操作就會被寫入 Redo Log Buffer 中。
-### * background process 會互相協調合作管理 DB 各個面向，確保運作正常
+### * Background process 會互相協調合作管理 DB 各個面向，確保運作正常
 1. Process Monitor : 程序執行失敗時，負責復原程序且會清理與失敗程序相關的記憶體空間。以及解鎖物件上鎖的情況。
 2. System Monitor : DB 故障時，執行 Instance 的復原，也會清理與失敗程序相關的記憶體空間和CPU資源。
 3. Database Writer : 定期將 Buffer Cache 暫存的資料寫入磁碟裡的 Data Files。
@@ -19,6 +19,6 @@
 2. Control Files : 詳細記錄 DB 的重要資訊(ex:DB名稱、建立的時間、各個 Files 的名稱和位置)，啟動 DB 時必須先讀取 Control Files 的資料才能正常啟動，因此 Control Files 損毀 DB 也會掛掉，官方建議複製多個 Control Files 來提高容錯率。Control Files 也對於 DB 的復原和操作極為重要，因此要定期監控和備份。
 3. Online Redo Log : 存放所有發生在 DB 的變動(ex:DB物件的建置和資料的新增、修改以及刪除...)，當一個日誌檔案被寫滿後，新的資料會被寫入下一個 Redo Log，這叫做動態循環，這設計有助於 DB 發生異常時確保 DB 一致性和可復原性，DBA 需要密切關注 Online Redo Log 使用情況。
 ## Oracle DB 高可用性由 RAC(Real Application Cluster)和 Data Guard所達成
-### * RAC是一個強大的叢集技術，能讓多個Instance來共同分享管理一個DB，
+### * RAC是一個強大的叢集技術，能讓多個Instance來共同管理一個DB和資料儲存空間，通常一個Instance對應一個節點，
 
 
