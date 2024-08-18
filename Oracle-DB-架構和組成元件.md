@@ -21,5 +21,6 @@
 ## Oracle DB 高可用性由 RAC (Real Application Cluster) 和 Data Guard 所達成
 1. RAC : 是一個強大的叢集技術，能讓多個Instance來共同管理一個DB和資料儲存空間，通常一個Instance對應一個節點。Oracle VIP (Virtual IP) 是RAC中的虛擬IP，用來實現節點故障轉移，當RAC啟動時，Oracle會將叢集中的節點做VIP的分配，當其中一個節點故障時，VIP能馬上重新分配給其他健康的節點。
 2. Data Guard : 
+由一個 Pirmary DB 和多個 Standby DB 組成，Pirmary 會透過 Redo Log 將資料變更同步到 Standby。Data Guard 會透過 Broker/Observer 持續檢視 Pirmary 的狀況，當 Pirmary 故障時，Data Guard 就會切換到 Standby
 
 
