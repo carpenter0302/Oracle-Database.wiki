@@ -8,4 +8,5 @@ Oracle一開始就會有許多的使用者帳號，為了安全性，SYS、SYSTE
 2. SYSTEM
 * 權限比 SYS 低。
 * 通常用於資料庫的備份、恢復、監視等日常營運。建議不要用 SYS 去做日常營運避免發生意外。
-* DBA 的大部分的任務基本上使用 SYSTEM 帳號即可，
+* DBA 的大部分的任務基本上使用 SYSTEM 帳號即可。
+* 登入方式，`system@ip/server_name`。
