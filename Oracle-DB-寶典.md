@@ -1,7 +1,8 @@
 ### Oracle 常用指令
 lsnrctl status : 查詢 listener 狀況和 listener.ora 位置<br>
 disconnect : 離線<br>
-connect : 重新連線，拿system帳號當範例，有以下寫法<br>
+connect : disconnec 輸入後想重新連線，提示自要顯示SQL，第一次連線還是要乖乖地下 `帳號@ip`<br>
+拿system帳號當範例，有以下寫法<br>
 * connect system@ip : 
 * connect system@service_name : service_name 可以到 tnsnames.ora 找
 * connect system : 因 listener.ora 內容中 DEFAULT_SERVICE_LISTENER 代表預設主機監聽
