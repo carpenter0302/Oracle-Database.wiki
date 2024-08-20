@@ -6,3 +6,5 @@ connect : disconnec 輸入後想重新連線，提示自要顯示SQL，第一次
 * connect system@ip : 
 * connect system@service_name : service_name 可以到 tnsnames.ora 找
 * connect system : 因 listener.ora 內容中 DEFAULT_SERVICE_LISTENER 代表預設主機監聽
+sys帳號當範例<br>
+* connect sys@localhost as sysdba
