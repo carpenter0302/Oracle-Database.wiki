@@ -12,3 +12,4 @@ sys 帳號當範例<br>
 
 透過 cmd 連 Oracle<br>
 * sqlplus system
+* sqlplus sys as sysdba
