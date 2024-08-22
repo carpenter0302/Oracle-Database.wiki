@@ -14,4 +14,4 @@ sys 帳號當範例<br>
 * sqlplus system
 * sqlplus sys as sysdba
 
-startup : 啟動資料庫
+**startup : 啟動資料庫**
