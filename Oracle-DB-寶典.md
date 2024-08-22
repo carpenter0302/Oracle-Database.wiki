@@ -1,7 +1,7 @@
 ### Oracle 常用指令
-**lsnrctl status : 查詢 listener 狀況和 listener.ora 位置<br>**
-**disconnect : 離線<br>**
-**connect : disconnec 輸入後想重新連線，提示自要顯示SQL，第一次連線還是要乖乖地下 `帳號@ip`<br>**
+**lsnrctl status**: 查詢 listener 狀況和 listener.ora 位置<br>
+**disconnect** : 離線<br>
+**connect** : disconnec 輸入後想重新連線，提示自要顯示SQL，第一次連線還是要乖乖地下 `帳號@ip`<br>
 system 帳號當範例，有以下寫法<br>
 * connect system@ip : 
 * connect system@service_name : service_name 可以到 tnsnames.ora 找
@@ -14,6 +14,6 @@ sys 帳號當範例<br>
 * sqlplus system
 * sqlplus sys as sysdba
 
-**startup : 啟動資料庫**
-**shutdown normal : 在關閉資料庫前會等連結的使用者段開連線**
-**shutdown immediate : **
+**startup** : 啟動資料庫<br>
+**shutdown normal** : 在關閉資料庫前會等連結的使用者段開連線<br>
+**shutdown immediate** : 
