@@ -19,8 +19,10 @@ sys 帳號當範例<br>
 **shutdown immediate** : 立即中止所有sessions，強制關閉資料庫
 
 ### Oracle 常用SQL
-查詢instance<br>
+* 查詢instance
 select instance_name from v$instance;
+* 查詢PDBS模式
+select name,open_mode from v$pdbs;
 
 ### Oracle 注意事項
-
+新建一個PDB時，
