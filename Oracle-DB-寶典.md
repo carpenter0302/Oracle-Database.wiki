@@ -25,4 +25,4 @@ select instance_name from v$instance;
 select name,open_mode from v$pdbs;
 
 ### Oracle 注意事項
-新建一個PDB時，
+新建一個PDB時，要儲存它的state，之後才不用每次開機都要下open <PDB_Name><br>
