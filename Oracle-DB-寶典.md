@@ -18,5 +18,6 @@ sys 帳號當範例<br>
 **shutdown normal** : 在關閉資料庫前會等連線的sessions自己斷開連線<br>
 **shutdown immediate** : 立即中止所有sessions，強制關閉資料庫
 
+### 查詢instance
 select instance_name from v$instance;
 
