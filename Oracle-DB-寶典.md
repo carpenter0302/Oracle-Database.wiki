@@ -13,7 +13,7 @@ sys 帳號當範例<br>
 透過 cmd 連 Oracle<br>
 * sqlplus system
 * sqlplus sys as sysdba
-* sqlplus system as <service name>
+* sqlplus system as `service name`
 
 **startup** : 啟動資料庫<br>
 **shutdown normal** : 在關閉資料庫前會等連線的sessions自己斷開連線<br>
