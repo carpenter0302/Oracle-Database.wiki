@@ -13,7 +13,9 @@
 * binary file，需使用Oracle提供的特殊指令來修改 SPFILE 中的參數。
 4. PFILE 和 SPFILE 對比
 * SPFILE提供更好的靈活性，所以用在正式環境比較適合。PFILE因為可以編輯能夠調整內容，所以用在測試環境比較適合。
-* Oracle啟動時，會先找SPFILE，找不到才找PFILE
+* Oracle啟動時，會先找SPFILE，找不到才找PFILE。
+* 當想要讀取 SPFILE，能透過指令讓 SPFILE 轉換成 PFILE。
 ### 相關指令
-show paramater spfile : 查詢 spfile 路徑
+show paramater spfile : 查詢 spfile 路徑<br>
+create pfile from spfile :SPFILE 轉換成 PFILE<br>
 
