@@ -1,17 +1,17 @@
-1. Control File 是什麼 ?
+1. Control File 
 * Oracle 用於存儲和維護有關資料庫結構和配置的資訊，紀錄資料庫名稱、版本、重要檔案與Online redo logs 存放路徑、Tablespaces 等關鍵資訊，進行DB復原和故障轉移操作扮演重要腳色。
 * 預設有2個 Control File 來提升容錯率，且會同步更新。
 * 因為是 binary file，所以並不能拿來讀取。
 * show parameter control_files : 找尋 control_files
-2. PFILE 是什麼 ?
+2. PFILE 
 * 當DB啟動時，需要一個初始化參數設定檔來指定各種配置得參數。
 * 通常命名為init<DB_Name>.ora。
 * 可編輯，修改後須重啟才能生效。
-3. SPFILE 是什麼 ?
+3. SPFILE 
 * 允許DB運作時更改參數值，能使管理和調整參數更靈活和方便。
 * 通常命名為 spfile<DB_Name>.ora。
 * binary file，需使用Oracle提供的特殊指令來修改 SPFILE 中的參數。
-### PFILE 和 SPFILE 對比
+4. PFILE 和 SPFILE 對比
 * SPFILE提供更好的靈活性，所以用在正式環境比較適合。PFILE因為可以編輯能夠調整內容，所以用在測試環境比較適合。
 * Oracle啟動時，會先找SPFILE，找不到才找PFILE
 ### 相關指令
