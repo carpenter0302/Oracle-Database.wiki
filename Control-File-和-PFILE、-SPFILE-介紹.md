@@ -12,3 +12,4 @@
 * 通常命名為 spfile<DB_Name>.ora。
 * binary file，需使用Oracle提供的特殊指令來修改 SPFILE 中的參數。
 ### PFILE 和 SPFILE 對比
+* SPFILE提供更好的靈活性，所以用在正式環境比較適合。PFILE因為可以編輯能夠調整內容，所以用在測試環境比較適合。
