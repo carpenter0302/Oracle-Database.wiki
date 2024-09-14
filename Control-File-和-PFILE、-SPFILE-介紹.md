@@ -9,6 +9,7 @@
 3. alter system set control_files = `'control_file01路徑'`,`'control_file02路徑'`,`'control_file03路徑'`scope=spfile;
 4. shutdown immediate
 5. startup
+6. create pfile from spfile
 ## PFILE/SPFILE 
 ### PFILE
 * 當DB啟動時，需要一個初始化參數設定檔來指定各種配置得參數。
