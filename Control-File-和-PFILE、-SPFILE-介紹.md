@@ -1,9 +1,9 @@
-### Control File 是什麼 ?
+1. Control File 是什麼 ?
 * Oracle 用於存儲和維護有關資料庫結構和配置的資訊，紀錄資料庫名稱、版本、重要檔案與Online redo logs 存放路徑、Tablespaces 等關鍵資訊，進行DB復原和故障轉移操作扮演重要腳色。
 * 預設有2個 Control File 來提升容錯率，且會同步更新。
 * 因為是 binary file，所以並不能拿來讀取。
 * show parameter control_files : 找尋 control_files
-### PFILE 是什麼 ?
+2. PFILE 是什麼 ?
 * 當DB啟動時，需要一個初始化參數設定檔來指定各種配置得參數。
 * 通常命名為init<DB_Name>.ora。
 * 可編輯，修改後須重啟才能生效。
