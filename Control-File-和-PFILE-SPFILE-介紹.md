@@ -4,3 +4,6 @@
 * 因為是binary file，所以並不能拿來讀取。
 * show parameter control_files : 找尋control_files
 ### PFILE SPFILE 是什麼 ?
+* 當DB啟動時，需要一個初始化參數設定檔來指定各種配置得參數。
+* 通常命名為init<DB_Name>.ora。
+* 可編輯，修改後須重啟才能生效。
