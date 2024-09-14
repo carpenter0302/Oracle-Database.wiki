@@ -4,7 +4,8 @@
 * 預設有2個 Control File 來提升容錯率，且會同步更新。
 * 因為是 binary file，所以並不能拿來讀取。
 ### 如何建置第三個 Control File 
-1. 
+1. 先在作業系統中複製檔案
+2. 
 
 ## PFILE/SPFILE 
 ### PFILE
@@ -17,7 +18,7 @@
 * binary file，需使用Oracle提供的特殊指令來修改 SPFILE 中的參數。
 ### PFILE 和 SPFILE 對比
 * SPFILE提供更好的靈活性，所以用在正式環境比較適合。PFILE因為可以編輯能夠調整內容，所以用在測試環境比較適合。
-* Oracle啟動時，會先找SPFILE，找不到才找PFILE。
+* Oracle啟動時，會先找SPFILE，找不到才找PFILE，然後透過SPFILE同步更新所有Control File。
 * 當想要讀取 SPFILE，能透過指令讓 SPFILE 轉換成 PFILE。
 ## 相關指令
 show parameter control_files : 找尋 control_files <br>
