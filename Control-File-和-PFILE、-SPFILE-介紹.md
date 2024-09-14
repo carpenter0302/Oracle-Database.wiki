@@ -7,7 +7,7 @@
 * 當DB啟動時，需要一個初始化參數設定檔來指定各種配置得參數。
 * 通常命名為init<DB_Name>.ora。
 * 可編輯，修改後須重啟才能生效。
-### SPFILE 是什麼 ?
+3. SPFILE 是什麼 ?
 * 允許DB運作時更改參數值，能使管理和調整參數更靈活和方便。
 * 通常命名為 spfile<DB_Name>.ora。
 * binary file，需使用Oracle提供的特殊指令來修改 SPFILE 中的參數。
