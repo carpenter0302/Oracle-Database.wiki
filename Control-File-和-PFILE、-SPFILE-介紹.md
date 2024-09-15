@@ -27,6 +27,6 @@
 show parameter control_files : 找尋 control_files <br>
 show paramater spfile : 找尋 spfile <br>
 create pfile from spfile : SPFILE 轉換成 PFILE<br>
-
+select name from v$controlfile : 設定幾個controlfile<br>
 
 
