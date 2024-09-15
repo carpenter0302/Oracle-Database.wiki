@@ -41,7 +41,13 @@ describe <Table名稱>
 ### 經常使用的 DBA View
 **DBA_DATA_FILES** : 有關資料庫中所有資料檔案的資訊<br>
 **DBA_FREE_SPACE** : 資料庫中各個表空間的可用空間資訊<br>
-* 顯示每個表空間中所有未分配空間的總和
+
+* 顯示每個Tablespace中空間的總和
+select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as SPACE_MB<br>
+from DBA_DATA_FILES<br>
+group by TABLESPACE_NAME;
+
+* 顯示每個Tablespace中所有未分配空間的總和
 
 select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as FREE_SPACE_MB<br>
 from DBA_FREE_SPACE<br>
