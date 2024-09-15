@@ -34,6 +34,10 @@ alter session set container = <DB名稱>;
 
 select name from v$containers;
 
+* 查詢table的欄位schma
+
+describe `TableName`
+
 ### Oracle 注意事項
 新建一個PDB時，要儲存它的state，之後才不用每次開機都要下open <PDB_Name><br>
 alter pluggable database <PDB_Name> save status;
