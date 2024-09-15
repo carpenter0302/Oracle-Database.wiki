@@ -38,6 +38,7 @@ select name from v$containers;
 
 describe <Table名稱>
 
+### 經常使用的 DBA View
 * 顯示有關資料庫中所有資料檔案的資訊
 
 describe DBA_DATA_FILES
