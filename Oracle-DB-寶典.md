@@ -39,9 +39,11 @@ select name from v$containers;
 describe <Table名稱>
 
 ### 經常使用的 DBA View
-**DBA_DATA_FILES** : 有關資料庫中所有資料檔案的資訊
+**DBA_DATA_FILES** : 有關資料庫中所有資料檔案的資訊<br>
 **DBA_FREE_SPACE** : 資料庫中各個表空間的可用空間資訊
-
+SELECT TABLESPACE_NAME, SUM(BYTES) AS FREE_SPACE<br>
+FROM DBA_FREE_SPACE<br>
+GROUP BY TABLESPACE_NAME;
 
 ### Oracle 注意事項
 新建一個PDB時，要儲存它的state，之後才不用每次開機都要下open <PDB_Name><br>
