@@ -43,6 +43,7 @@ describe <Table名稱>
 **DBA_FREE_SPACE** : 資料庫中各個表空間的可用空間資訊<br>
 
 * 顯示每個Tablespace中空間的總和
+
 select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as SPACE_MB<br>
 from DBA_DATA_FILES<br>
 group by TABLESPACE_NAME;
