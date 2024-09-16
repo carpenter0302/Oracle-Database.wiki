@@ -24,8 +24,10 @@
 * Oracle啟動時，會先找SPFILE，找不到才找PFILE，然後透過SPFILE同步更新所有Control File。
 * 當想要讀取 SPFILE，能透過指令讓 SPFILE 轉換成 PFILE。
 ## 相關指令
-show parameter control_files : 找尋 control_files <br>
-show paramater spfile : 找尋 spfile <br>
+* 找尋 control_files
+`show parameter control_files` <br>
+* 找尋 spfile
+`show paramater spfile`<br>
 create pfile from spfile : SPFILE 轉換成 PFILE<br>
 select name from v$controlfile : 設定幾個controlfile<br>
 
