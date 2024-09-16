@@ -44,9 +44,9 @@ sys 帳號當範例<br>
 
 * 顯示每個Tablespace中空間的總和
 
-`select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as SPACE_MB<br>
-from DBA_DATA_FILES<br>
-group by TABLESPACE_NAME;`
+`select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as SPACE_MB`<br>
+`from DBA_DATA_FILES`<br>
+`group by TABLESPACE_NAME;`
 
 * 顯示每個Tablespace中所有未分配空間的總和
 
@@ -56,4 +56,4 @@ group by TABLESPACE_NAME;`
 
 ## Oracle 注意事項
 新建一個PDB時，要儲存它的state，之後才不用每次開機都要下open <PDB_Name><br>
-alter pluggable database <PDB_Name> save status;
+`alter pluggable database <PDB_Name> save status;`
