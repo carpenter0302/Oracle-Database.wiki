@@ -12,7 +12,7 @@ sys 帳號當範例<br>
 透過 cmd 連 Oracle<br>
 * sqlplus system
 * sqlplus sys as sysdba
-* sqlplus system as `service name`
+* sqlplus system as <service名稱>
 
 **startup** : 啟動資料庫<br>
 **shutdown normal** : 在關閉資料庫前會等連線的sessions自己斷開連線<br>
@@ -21,22 +21,22 @@ sys 帳號當範例<br>
 ## Oracle 常用SQL
 * 查詢instance
 
-select instance_name from v$instance;
+`select instance_name from v$instance;`
 * 查詢PDBS模式
 
-select name,open_mode from v$pdbs;
+`select name,open_mode from v$pdbs;`
 
 * 切換不同PDB
 
-alter session set container = <DB名稱>;
+`alter session set container = <DB名稱>;`
 
 * 確認現在在哪個PDB
 
-select name from v$containers;
+`select name from v$containers;`
 
 * 查詢table的欄位schma
 
-describe <Table名稱>
+`describe <Table名稱>`
 
 ## 經常使用的 DBA View
 **DBA_DATA_FILES** : 有關資料庫中所有資料檔案的資訊<br>
@@ -44,15 +44,15 @@ describe <Table名稱>
 
 * 顯示每個Tablespace中空間的總和
 
-select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as SPACE_MB<br>
+`select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as SPACE_MB<br>
 from DBA_DATA_FILES<br>
-group by TABLESPACE_NAME;
+group by TABLESPACE_NAME;`
 
 * 顯示每個Tablespace中所有未分配空間的總和
 
-select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as FREE_SPACE_MB<br>
+`select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as FREE_SPACE_MB<br>
 from DBA_FREE_SPACE<br>
-group by TABLESPACE_NAME;
+group by TABLESPACE_NAME;`
 
 ## Oracle 注意事項
 新建一個PDB時，要儲存它的state，之後才不用每次開機都要下open <PDB_Name><br>
