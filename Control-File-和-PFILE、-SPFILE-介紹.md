@@ -5,11 +5,11 @@
 * 因為是 binary file，所以並不能拿來讀取。
 ### 如何建置第三個 Control File 
 1. 先在作業系統中複製檔案
-2. 不能掛載DB，不然第三個 Control File 不會同步更新。startup nomount
+2. `startup nomount`不能掛載DB，不然第三個 Control File 不會同步更新。
 3. `alter system set control_files = <'control_file01路徑'>,<'control_file02路徑'>,<'control_file03路徑'>scope=spfile;`
-4. shutdown immediate
-5. startup
-6. create pfile from spfile
+4. `shutdown immediate`
+5. `startup`
+6. `create pfile from spfile`
 ## PFILE/SPFILE 
 ### PFILE
 * 當DB啟動時，需要一個初始化參數設定檔來指定各種配置得參數。
