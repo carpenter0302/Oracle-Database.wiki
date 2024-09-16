@@ -6,7 +6,7 @@
 ### 如何建置第三個 Control File 
 1. 先在作業系統中複製檔案
 2. 不能掛載DB，不然第三個 Control File 不會同步更新。startup nomount
-3. alter system set control_files = `'control_file01路徑'`,`'control_file02路徑'`,`'control_file03路徑'`scope=spfile;
+3. `alter system set control_files = <'control_file01路徑'>,<'control_file02路徑'>,<'control_file03路徑'>scope=spfile;`
 4. shutdown immediate
 5. startup
 6. create pfile from spfile
@@ -32,7 +32,7 @@
 `show paramater spfile`<br>
 * SPFILE 轉換成 PFILE
 
-`create pfile from spfile`<br>
+`create PFILE from SPFILE`<br>
 * 設定幾個controlfile
 
 `select name from v$controlfile`<br>
