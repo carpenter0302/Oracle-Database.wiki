@@ -50,8 +50,8 @@ group by TABLESPACE_NAME;`
 
 * 顯示每個Tablespace中所有未分配空間的總和
 
-`select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as FREE_SPACE_MB<br>`
-`from DBA_FREE_SPACE<br>`
+`select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as FREE_SPACE_MB`<br>
+`from DBA_FREE_SPACE<br>`<br>
 `group by TABLESPACE_NAME;`
 
 ## Oracle 注意事項
