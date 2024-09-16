@@ -25,8 +25,10 @@
 * 當想要讀取 SPFILE，能透過指令讓 SPFILE 轉換成 PFILE。
 ## 相關指令
 * 找尋 control_files
+
 `show parameter control_files` <br>
 * 找尋 spfile
+
 `show paramater spfile`<br>
 create pfile from spfile : SPFILE 轉換成 PFILE<br>
 select name from v$controlfile : 設定幾個controlfile<br>
