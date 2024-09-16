@@ -18,7 +18,7 @@ sys 帳號當範例<br>
 **shutdown normal** : 在關閉資料庫前會等連線的sessions自己斷開連線<br>
 **shutdown immediate** : 立即中止所有sessions，強制關閉資料庫
 
-### Oracle 常用SQL
+## Oracle 常用SQL
 * 查詢instance
 
 select instance_name from v$instance;
@@ -38,7 +38,7 @@ select name from v$containers;
 
 describe <Table名稱>
 
-### 經常使用的 DBA View
+## 經常使用的 DBA View
 **DBA_DATA_FILES** : 有關資料庫中所有資料檔案的資訊<br>
 **DBA_FREE_SPACE** : 資料庫中各個表空間的可用空間資訊<br>
 
@@ -54,6 +54,6 @@ select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as FREE_SPACE_MB<br>
 from DBA_FREE_SPACE<br>
 group by TABLESPACE_NAME;
 
-### Oracle 注意事項
+## Oracle 注意事項
 新建一個PDB時，要儲存它的state，之後才不用每次開機都要下open <PDB_Name><br>
 alter pluggable database <PDB_Name> save status;
