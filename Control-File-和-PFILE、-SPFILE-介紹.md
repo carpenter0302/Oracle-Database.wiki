@@ -30,7 +30,11 @@
 * 找尋 spfile
 
 `show paramater spfile`<br>
-create pfile from spfile : SPFILE 轉換成 PFILE<br>
-select name from v$controlfile : 設定幾個controlfile<br>
+* SPFILE 轉換成 PFILE
+
+`create pfile from spfile`<br>
+* 設定幾個controlfile
+
+`select name from v$controlfile`<br>
 
 
