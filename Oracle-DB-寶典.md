@@ -54,6 +54,13 @@ sys 帳號當範例<br>
 `from DBA_FREE_SPACE<br>`<br>
 `group by TABLESPACE_NAME;`
 
+* 新增一個 datafile 至 tablespace 且可以自動延展，每次延展1MB，上限10MB
+
+`alter tablespace <"tablespace_名稱"> add datafile`<br>
+`<'datafile_路徑'> size 5M`<br>
+`autoextend ON next 1M maxsize 10M;`
+
+
 ## Oracle 注意事項
 新建一個PDB時，要儲存它的state，之後才不用每次開機都要下open <PDB_Name><br>
 `alter pluggable database <PDB_Name> save status;`
