@@ -33,7 +33,7 @@
 * SPFILE 轉換成 PFILE
 
 `create PFILE from SPFILE`<br>
-* 設定幾個controlfile
+* 查詢有幾個controlfile
 
 `select name from v$controlfile`<br>
 
