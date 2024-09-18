@@ -39,7 +39,7 @@ sys 帳號當範例<br>
 
 `describe <Table名稱>`
 
-* 查詢redo log
+* 查詢redo log group/member
 
 `select group#,member from v$logfile;`
 
