@@ -52,7 +52,7 @@ sys 帳號當範例<br>
 * 顯示每個Tablespace中所有未分配空間的總和
 
 `select TABLESPACE_NAME, ROUND(SUM(BYTES)/1024/1024,2) as FREE_SPACE_MB`<br>
-`from DBA_FREE_SPACE<br>`<br>
+`from DBA_FREE_SPACE`<br>
 `group by TABLESPACE_NAME;`
 
 * 新增一個 datafile 至 tablespace 且可以自動延展，每次延展1MB，上限10MB
