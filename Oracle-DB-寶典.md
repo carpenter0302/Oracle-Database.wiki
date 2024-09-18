@@ -40,7 +40,7 @@ sys 帳號當範例<br>
 
 ## 經常使用的 DBA View
 **DBA_DATA_FILES** : 有關資料庫中所有資料檔案的資訊<br>
-**DBA_FREE_SPACE** : 資料庫中各個表空間的可用空間資訊<br>
+**DBA_FREE_SPACE** : 資料庫中各個 Tablespace 可用空間資訊<br>
 
 * 顯示每個Tablespace中空間的總和
 
