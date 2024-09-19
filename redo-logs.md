@@ -1,5 +1,7 @@
-## redo logs 機制
-
+## redo logs 介紹
+1.機制
+* 每一個 group 預設就一個 member
+* 當一個 group 寫滿時，oracle會 log switch 到下一個group 
 
 ## Multiplexing redo logs 指令
 
