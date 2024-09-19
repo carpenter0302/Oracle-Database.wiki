@@ -25,9 +25,9 @@
 2. `startup mount;`開啟instance掛載DB，但不要 open
 3. `alter database archivelog;`
 4. `alter database open;`
-5. `select log_mode from v$database;`檢視log儲存在哪裡
-6. `archive log list;`
-7. `alter system switch logfile;`
+5. `select log_mode from v$database;`
+6. `archive log list;`檢視log儲存在哪裡
+7. `alter system switch logfile;`強制switch logfile
 
 
 
