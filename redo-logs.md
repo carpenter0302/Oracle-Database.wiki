@@ -27,11 +27,10 @@
 3. `alter database archivelog;`
 4. `alter database open;`
 5. `select log_mode from v$database;`
-6. `archive log list;`<br>
-檢視log儲存在哪裡
-7. `alter system switch logfile;`<br>
-把目前的 log file 強制做備份並switch 下一個 logfile
-
+6. 檢視 log 儲存在哪裡<br>
+`archive log list;`<br>
+7. 把目前的 log file 強制做備份並switch 下一個 logfile <br>
+`alter system switch logfile;`<br>
 
 
 
