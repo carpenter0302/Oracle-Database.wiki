@@ -8,3 +8,4 @@
 ## Synonym 介紹
 * 讓 user 替一個 DB 的物件(EX:table、view......等)建立一個別名
 * 簡化SQL並提升安全性
+> 可分為 private 和 public
