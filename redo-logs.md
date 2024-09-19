@@ -30,7 +30,7 @@
 6. `archive log list;`<br>
 檢視log儲存在哪裡
 7. `alter system switch logfile;`<br>
-強制switch logfile
+把目前的 log file 強制做備份並switch 下一個 logfile
 
 
 
