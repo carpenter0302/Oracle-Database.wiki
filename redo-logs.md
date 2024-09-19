@@ -1,4 +1,4 @@
-## Multiplexing redo logs
+## Multiplexing redo logs 指令
 
 * 查詢redo log group/member
 
