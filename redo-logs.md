@@ -1,3 +1,6 @@
+## redo logs 機制
+
+
 ## Multiplexing redo logs 指令
 
 * 查詢redo log group/member
