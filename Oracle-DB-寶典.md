@@ -17,7 +17,7 @@ sys 帳號當範例<br>
 
 `startup` : 啟動資料庫<br>
 `shutdown normal` : 在關閉資料庫前會等連線的sessions自己斷開連線<br>
-`shutdown immediate` : 立即中止所有sessions，強制關閉資料庫
+`shutdown immediate` : 立即中止所有sessions，強制關閉資料庫<br>
 `column member format A50;` : 限定member這欄位只能50字元，之後顯示一目了然
 ## Oracle 常用SQL
 * 查詢instance
