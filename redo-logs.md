@@ -1,7 +1,8 @@
 ## redo logs 介紹
-1.機制
+1.Multiplexing 機制
 * 每一個 group 可以有一個以上的 member，同個 group 的 member 資料內容一樣，越多member容錯能力越高
 * 當一個 group 寫滿時，oracle會 log switch 到下一個 group ，以循環方式連續寫入
+* 通常會將同個group中的member，設定在不同disk driver上
 
 ## Multiplexing redo logs 指令
 
