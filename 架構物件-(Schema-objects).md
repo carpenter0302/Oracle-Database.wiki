@@ -9,5 +9,5 @@
 * 讓 user 替一個 DB 的物件(EX:table、view......等)建立一個別名
 * 簡化SQL並提升安全性
 * 可分為 private 和 public
-> private : 由一個特定 user 擁有，使用的範圍只限定在這個 user 自己的 Schema 內使用
+> private : 由一個特定 user 擁有，使用的範圍只限定在這個 user 自己的 Schema 內使用<br>
 > public : 由 DB 內所有的使用者共同擁有，在這個 DB 內的使用者都可以使用
