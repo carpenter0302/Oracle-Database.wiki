@@ -22,7 +22,7 @@
 * log mode 轉換，從 noarchivelog >>> archivelog 為例
 
 1. `shutdown immediate;`
-2. 開啟instance掛載DB，但不要 open
+2. 開啟instance掛載DB，但不要 open<br>
 `startup mount;`<br>
 3. `alter database archivelog;`
 4. `alter database open;`
