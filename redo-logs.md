@@ -19,3 +19,16 @@
 * 檢視 log mode 是哪一個模式
 
 `select log_mode from v$database;`
+* log mode 轉換，從 noarchivelog >>> archivelog 為例
+
+1. `shutdown immediate;`
+2. `startup mount;`開啟instance掛載DB，但不要 open
+3. `alter database archivelog`
+4. `alter database open`
+5. `select log_mode from v$database;`
+6. `archive log list;`
+
+
+
+
+
