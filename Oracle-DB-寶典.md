@@ -1,7 +1,7 @@
 ## Oracle 常用指令
 `CL SCR` : 相當於 clear
-**disconnect** : 離線<br>
-**connect** : disconnect 輸入後想重新連線，提示自要顯示SQL，第一次連線還是要乖乖地下 `帳號@ip`<br>
+`disconnect` : 離線<br>
+`connect` : disconnect 輸入後想重新連線，提示自要顯示SQL，第一次連線還是要乖乖地下 `帳號@ip`<br>
 system 帳號當範例，有以下寫法<br>
 * connect system@ip : 
 * connect system@service_name : service_name 可以到 tnsnames.ora 找
@@ -15,10 +15,10 @@ sys 帳號當範例<br>
 * sqlplus sys as sysdba
 * sqlplus system as <service名稱>
 
-**startup** : 啟動資料庫<br>
-**shutdown normal** : 在關閉資料庫前會等連線的sessions自己斷開連線<br>
-**shutdown immediate** : 立即中止所有sessions，強制關閉資料庫
-
+`startup` : 啟動資料庫<br>
+`shutdown normal` : 在關閉資料庫前會等連線的sessions自己斷開連線<br>
+`shutdown immediate` : 立即中止所有sessions，強制關閉資料庫
+`column member format A50;` : 限定member這欄位只能50字元，之後顯示一目了然
 ## Oracle 常用SQL
 * 查詢instance
 
