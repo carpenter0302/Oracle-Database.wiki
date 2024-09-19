@@ -11,3 +11,4 @@
 * 可分為 private 和 public
 > private : 由一個特定 user 擁有，使用的範圍只限定在這個 user 自己的 Schema 內使用<br>
 > public : 由 DB 內所有的使用者共同擁有，在這個 DB 內的使用者都可以使用
+* 假如分別有兩個 PDB1 跟 PDB2，在PDB1設定一個 public synonym ，PDB2是沒辦法使用該 public synonym
