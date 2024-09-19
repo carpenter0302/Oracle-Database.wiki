@@ -2,3 +2,6 @@
 * 每當我們建立一個user，oracle 就會自動建立一個同名稱的 schema 給該 user 使用。
 * tables、indexes、views......等都是一種 Schema objects，預設上並沒有權限能讀取/使用其他 user 的 Schema objects。
 ## Table Cluster 介紹
+* 一種特殊儲存資料的結構，可以讓多個tables中相關的資料存在磁碟的同一個區塊中
+* 能提高查詢的性能
+* 減少磁碟讀取所需要的時間
