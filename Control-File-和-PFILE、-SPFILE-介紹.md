@@ -26,15 +26,15 @@
 ## 相關指令
 * 找尋 control_files
 
-`show parameter control_files` <br>
+`show parameter control_files;` <br>
 * 找尋 spfile
 
-`show paramater spfile`<br>
+`show parameter spfile;`<br>
 * SPFILE 轉換成 PFILE
 
-`create PFILE from SPFILE`<br>
+`create PFILE from SPFILE;`<br>
 * 查詢有幾個controlfile
 
-`select name from v$controlfile`<br>
+`select name from v$controlfile;`<br>
 
 
