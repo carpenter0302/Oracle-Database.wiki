@@ -1,0 +1,1 @@
+每當我們建立一個user，oracle 就會自動建立一個同名稱的schema
