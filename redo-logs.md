@@ -27,6 +27,7 @@
 4. `alter database open`
 5. `select log_mode from v$database;`
 6. `archive log list;`
+7. `alter system switch logfile;`
 
 
 
