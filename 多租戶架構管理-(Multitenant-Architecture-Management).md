@@ -28,6 +28,6 @@
 
 2. 複製現有的 PDB
 
-`create pluggable database <新pdb名稱> from <舊pdb名稱>`
+`create pluggable database <新pdb名稱> from <舊pdb名稱>`<br>
 `file_name_convert = (<'Seed路徑'>,<'新PDB路徑'>);`
 
