@@ -24,7 +24,7 @@
 
 `create pluggable database <pdb名稱>`<br>
 `admin user <admin名稱> identified by <密碼>`<br>
-`file_name_convert = (<'Seed路徑'>,<'新PDB路徑'>);`
+`file_name_convert = (<'Seed路徑'>,<'新PDB路徑'>);`<br>
 2. 複製現有的 PDB
 
 `create pluggable database <新pdb名稱> from <舊pdb名稱>`
