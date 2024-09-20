@@ -4,4 +4,7 @@ Oracle DB 從21c版本之後，強制使用多租戶架構
 * 能包含零個或一個以上 PDB，每個 PDB 都是一個獨立的資料庫
 * 本身包含一個根容器資料庫(Root container)，儲存Matadata 和 Data Dictionary
 2. PDB
+* 雖然 PDB 是一個完全隔離的資料庫，但可以使用共有CDB的一些資源
+* 內建設定中，會建立一個名叫 Seed 的 PDB，它就像SQL Server的 Model系統資料庫
+* 每個 PDB 都能獨立進行備份、復原、拷貝
 
