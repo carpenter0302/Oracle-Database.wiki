@@ -19,4 +19,8 @@
 2. Local user 和 Schemas
 3. Local Temporary Tablespaces
 ## 建立新的 PDB
+使用 Seed 建立 PDB
+`create pluggable database <pdb名稱>`<br>
+`admin user <admin名稱> identified by <密碼>`<br>
+`file_name_convert = (<Seed路徑>,<新PDB路徑>);`
 
