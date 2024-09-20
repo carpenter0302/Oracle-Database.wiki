@@ -18,3 +18,5 @@
 1. Data Files 和 Tablespaces
 2. Local user 和 Schemas
 3. Local Temporary Tablespaces
+## 建立新的 PDB
+
