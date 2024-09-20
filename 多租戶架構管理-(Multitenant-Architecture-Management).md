@@ -20,11 +20,13 @@
 3. Local Temporary Tablespaces
 ## 建立新的 PDB
 都得用sys as dba才有權限，有以下兩種方式建立
-1. 使用 Seed 建立 PDB<br>
+1. 使用 Seed 建立 PDB<
+
 `create pluggable database <pdb名稱>`<br>
 `admin user <admin名稱> identified by <密碼>`<br>
 `file_name_convert = (<'Seed路徑'>,<'新PDB路徑'>);`
 2. 複製現有的 PDB
+
 `create pluggable database <新pdb名稱> from <舊pdb名稱>`
 `file_name_convert = (<'Seed路徑'>,<'新PDB路徑'>);`
 
