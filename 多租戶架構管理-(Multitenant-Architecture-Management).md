@@ -7,4 +7,9 @@
 * 雖然 PDB 是一個完全隔離的資料庫，但可以使用共有CDB的一些資源
 * 內建設定中，會建立一個名叫 Seed 的 PDB，它就像SQL Server的 Model系統資料庫
 * 每個 PDB 都能獨立進行備份、復原、拷貝
-
+### CDB 和 PDB 共享的組件
+1. SGA
+2. Background Processes
+3. Redo Log Files
+4. Control Files
+### 因為共享同一個 Redo Log Files/Control Files，所以 PDB 的
