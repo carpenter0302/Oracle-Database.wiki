@@ -12,6 +12,7 @@
 2. Background Processes
 3. Redo Log Files
 4. Control Files
+
 因為共享同一個 Redo Log Files/Control Files，所以 PDB 的 archivelog/noarchivelog 模式要一樣
 ### 每個 PDB 獨立的組件
 1. Data Files 和 Tablespaces
