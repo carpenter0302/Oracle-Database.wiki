@@ -53,10 +53,18 @@
 
 3. 在 tnsname.ora 新增 Application Container 的 tnsname 並將其設定連線
 
-## 如何 unplug PDB 並刪除，但保留相關資料庫檔案
+## 先從 CDB$ROOT unplug PDB 並刪除，但保留相關資料庫檔案。之後重新 plug 回去
 
 1. 用 sys as dba
-2. 
+2. 關閉 PDB
+`alter pluggable database <PDB 名稱> close immediate;`<br>
+3. 把 metadata 儲存在 xml 這個檔案裡
+`alter pluggable database <PDB 名稱> unplug into <'xml路徑'>;`
+4. 刪除 PDB
+`drop pluggable database <PDB 名稱> keep datafiles;`
+5. plug 回去
+`create pluggable database <pdb名稱> using <'xml路徑'>`<br>
+
 
 
 
