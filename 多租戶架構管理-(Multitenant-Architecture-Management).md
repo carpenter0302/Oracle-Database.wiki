@@ -64,12 +64,18 @@
 3. 把 metadata 儲存在 xml 這個檔案裡
 
 `alter pluggable database <PDB 名稱> unplug into <'xml路徑'>;`
+
 4. 刪除 PDB
 
 `drop pluggable database <PDB 名稱> keep datafiles;`
+
 5. plug 回去
 
-`create pluggable database <pdb名稱> using <'xml路徑'>`<br>
+`create pluggable database <pdb名稱> using <'xml路徑'> nocopy;`<br>
+`alter pluggable database <pdb名稱> open;`<br>
+`alter pluggable database <pdb名稱> save state;`
+
+
 
 
 
