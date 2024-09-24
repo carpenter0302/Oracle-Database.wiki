@@ -53,4 +53,10 @@
 
 3. 在 tnsname.ora 新增 Application Container 的 tnsname 並將其設定連線
 
+## 如何 unplug PDB 並刪除，但保留相關資料庫檔案
+
+1. 用 sys as dba
+2. 
+
+
 
