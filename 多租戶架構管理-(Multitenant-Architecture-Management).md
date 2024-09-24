@@ -37,7 +37,7 @@
 `alter pluggable database <New pdb名稱> open;`<br>
 `alter pluggable database <New pdb名稱> save state;`
 
-3. 在 tnsname.ora 新增pdb的 tnsname 並將其設定連線至新的 PDB
+3. 在 tnsname.ora 新增pdb的 tnsname 並將其設定連線
 
 ## 建立 Application Container
 1. Application Container 也是依附在 CDB Root，建立要用 sys as dba
@@ -50,5 +50,7 @@
 
 `alter pluggable database <New Application Container名稱> open;`<br>
 `alter pluggable database <New Application Container名稱> save state;`
+
+3. 在 tnsname.ora 新增 Application Container 的 tnsname 並將其設定連線
 
 
