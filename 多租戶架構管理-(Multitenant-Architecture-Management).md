@@ -59,7 +59,8 @@
 
 2. 關閉 PDB
 
-`alter pluggable database <PDB 名稱> close immediate;`<br>
+`alter pluggable database <PDB 名稱> close immediate;`
+
 3. 把 metadata 儲存在 xml 這個檔案裡
 
 `alter pluggable database <PDB 名稱> unplug into <'xml路徑'>;`
