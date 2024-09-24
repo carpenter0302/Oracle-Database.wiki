@@ -62,6 +62,8 @@ sys 帳號當範例<br>
 `autoextend ON next 1M maxsize 10M;`
 
 
-## Oracle 注意事項
-新建一個PDB時，要儲存它的state，之後才不用每次開機都要下open <PDB_Name><br>
-`alter pluggable database <PDB_Name> save status;`
+## Oracle 觀念
+* 當 tablespace 容量快不夠時，增加 datafile 來擴充 tablespace 的容量
+
+* 新建一個PDB時，要儲存它的state，之後才不用每次開機都要下open <PDB_Name><br>
+`alter pluggable database <PDB_Name> save status;`<br>
