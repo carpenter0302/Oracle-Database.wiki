@@ -23,27 +23,32 @@
 
 1.1 使用 Seed 建立 PDB
 
-`create pluggable database <pdb名稱>`<br>
+`create pluggable database <New pdb名稱>`<br>
 `admin user <admin名稱> identified by <密碼>`<br>
-`file_name_convert = (<'PDB$Seed路徑'>,<'新PDB路徑'>);`
+`file_name_convert = (<'PDB$Seed路徑'>,<'New PDB路徑'>);`
 
 1.2 複製現有的 PDB
 
 `create pluggable database <新pdb名稱> from <舊pdb名稱>`<br>
-`file_name_convert = (<'PDB$Seed路徑'>,<'新PDB路徑'>);`
+`file_name_convert = (<'Old PDB路徑'>,<'New PDB路徑'>);`
 
 2. 把 PDB 開起來並儲存狀態
 
-`alter pluggable database <新pdb名稱> open;`<br>
-`alter pluggable database <新pdb名稱> save state;`
+`alter pluggable database <New pdb名稱> open;`<br>
+`alter pluggable database <New pdb名稱> save state;`
 
 3. 在 tnsname.ora 新增pdb的 tnsname 並將其設定連線至新的 PDB
 
-## 建立 Application container
-1. Application container 也是依附在 CDB Root，建立要用sys as dba
+## 建立 Application Container
+1. Application Container 也是依附在 CDB Root，建立要用 sys as dba
 
 `create pluggable database <新Application container名稱> as application container`<br>
 `admin user <admin名稱> identified by <密碼>`<br>
-`file_name_convert = (<'PDB$Seed路徑'>,<'新Application container路徑'>);`
+`file_name_convert = (<'PDB$Seed路徑'>,<'New Application container路徑'>);`
+
+2. 把 Application Container 開起來並儲存狀態
+
+`alter pluggable database <New Application Container名稱> open;`<br>
+`alter pluggable database <New Application Container名稱> save state;`
 
 
