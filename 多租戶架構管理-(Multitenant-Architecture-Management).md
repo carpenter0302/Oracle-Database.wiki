@@ -37,5 +37,5 @@
 `alter pluggable database <新pdb名稱> open;`<br>
 `alter pluggable database <新pdb名稱> save state;`
 
-3. 新增一個 tnsname 並將其設定連線至新的 PDB
+3. 在 tnsname.ora 新增pdb的 tnsname 並將其設定連線至新的 PDB
 
