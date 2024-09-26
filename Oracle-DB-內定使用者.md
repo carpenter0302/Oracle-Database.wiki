@@ -10,3 +10,14 @@ Oracle一開始就會有許多的使用者帳號，為了安全性，SYS、SYSTE
 * 通常用於資料庫的備份、恢復、監視等日常營運。建議不要用 SYS 去做日常營運避免發生意外。
 * DBA 的大部分的任務基本上使用 SYSTEM 帳號即可。
 * 登入方式，`system@ip/server_name`。
+## 建立 Schema
+1. 先建立新的使用者
+`create user <新帳號> identified by <密碼>`
+2. 創建 tablespace
+`create tablespace <tablespace名稱> datafile <'datafile 的儲存位置'> size 10G`
+3. 將空間分配給使用者
+`alter user <新帳號> default tablespace <tablespace名稱>`
+4. 給用戶權限
+`grant CONNECT, DBA to <新帳號>`
+5. 登入
+`sqlplus <新帳號>/<密碼>@efgp16`
