@@ -35,6 +35,6 @@ Oracle一開始就會有許多的使用者帳號，為了安全性，SYS、SYSTE
 * 查看帳號
 
 `select username from sys.dba_users`
-* 查看Schema下的表
+* 查看帳號下的 table
 
 `select table_name from sys.dba_tables where owner = <'帳號'>`
