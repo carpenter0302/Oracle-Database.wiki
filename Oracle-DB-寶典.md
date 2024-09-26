@@ -28,6 +28,10 @@ sys 帳號當範例<br>
 
 `select NAME from v$database;`
 
+* 查詢 datafile 在哪裡
+
+`select name from v$datafile;`
+
 * 查詢PDBS模式
 
 `select name,open_mode from v$pdbs;`
