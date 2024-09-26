@@ -30,3 +30,7 @@ Oracle一開始就會有許多的使用者帳號，為了安全性，SYS、SYSTE
 5. 登入
 
 `sqlplus <新帳號>/<密碼>@efgp16`
+
+## Schema 常用指令
+* 
+`select username from sys.dba_users;`
