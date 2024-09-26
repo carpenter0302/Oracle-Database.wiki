@@ -12,6 +12,7 @@ Oracle一開始就會有許多的使用者帳號，為了安全性，SYS、SYSTE
 * 登入方式，`system@ip/server_name`。
 ## 建立 Schema
 1. 先建立新的使用者
+
 `create user <新帳號> identified by <密碼>`
 2. 創建 tablespace
 `create tablespace <tablespace名稱> datafile <'datafile 的儲存位置'> size 10G`
