@@ -15,10 +15,14 @@ Oracle一開始就會有許多的使用者帳號，為了安全性，SYS、SYSTE
 
 `create user <新帳號> identified by <密碼>`
 2. 創建 tablespace
+
 `create tablespace <tablespace名稱> datafile <'datafile 的儲存位置'> size 10G`
 3. 將空間分配給使用者
+
 `alter user <新帳號> default tablespace <tablespace名稱>`
 4. 給用戶權限
+
 `grant CONNECT, DBA to <新帳號>`
 5. 登入
+
 `sqlplus <新帳號>/<密碼>@efgp16`
