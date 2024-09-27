@@ -6,7 +6,7 @@
 
 ### 2. archivelog 和 noarchivelog 模式
 * noarchivelog 不會執行 online redo logs 存檔，因此當所有 member 寫滿時，新的資料將會從 member1 開始寫並覆蓋之前寫的資料，noarchivelog 像 SQL Server 的簡單復原模式，只能從完整備份復原
-* archivelog 會執行 online redo logs 存檔，因此舊資料不會被覆蓋，像 SQL Server 的完整復原模式
+* archivelog 會執行 online redo logs 存檔，因此舊資料不會被覆蓋，像 SQL Server 的完整復原模式，能進行特定時間的還原
 
 ## Multiplexing redo logs 指令
 
