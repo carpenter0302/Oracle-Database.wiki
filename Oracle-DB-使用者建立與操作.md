@@ -34,7 +34,7 @@ Oracle一開始就會有許多的使用者帳號，為了安全性，SYS、SYSTE
 ## Schema 常用指令
 * 查看帳號
 
-`select username from sys.dba_users`
+`select username from sys.dba_users;`
 * 查看帳號下的 table
 
-`select table_name from sys.dba_tables where owner = <'帳號'>`
+`select table_name from sys.dba_tables where owner = <'帳號'>;`
