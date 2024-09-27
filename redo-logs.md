@@ -1,8 +1,8 @@
 ## redo logs 介紹
 ### 1. Multiplexing 機制
 * 每一個 group 可以有一個以上的 member，同個 group 的 member 資料內容一樣，越多 member 容錯能力越高
-* 當一個 group 寫滿時，oracle會 log switch 到下一個 group ，以循環方式連續寫入
 * 通常會將同個 group 中的 member，設定在不同 disk driver 上
+* 當一個 group 寫滿時，oracle會 log switch 到下一個 group ，在這同時 Oracle 會指派一個 LSN(log sequence number)給即將寫入的 log file，以循環方式連續寫入
 
 ### 2. archivelog 和 noarchivelog 模式
 * noarchivelog 不會執行 online redo logs 存檔，因此當所有 member 寫滿時，新的資料將會從 member1 開始寫並覆蓋之前寫的資料，noarchivelog 像SQL Server的簡單復原模式。
