@@ -13,7 +13,7 @@ Oracle一開始就會有許多的使用者帳號，為了安全性，SYS、SYSTE
 ## 建立 Schema
 1. 先建立新的使用者
 
-`create user <新帳號> identified by <密碼>`
+`create user <新帳號> profile <profile名稱> identified by <密碼>`
 
 2. 創建 tablespace
 
