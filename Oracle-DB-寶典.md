@@ -22,7 +22,7 @@ sys 帳號當範例<br>
 ## Oracle 常用SQL
 * 查詢目前在哪一個instance
 
-`select instance_name from v$instance;`
+`select instance_name,status from v$instance;`
 
 * 查詢DB
 
