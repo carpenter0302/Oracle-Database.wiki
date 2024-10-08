@@ -7,7 +7,7 @@
 1. `shutdown immediate`
 2. `cp source.txt /path/to/dest.txt` 在作業系統中複製檔案
 3. `startup nomount`不能掛載DB，不然第三個 Control File 不會同步更新
-4. `alter system set control_files = <'control_file01路徑'>,<'control_file02路徑'>,<'control_file03路徑'>scope=spfile;`
+4. `alter system set control_files = <'control_file01路徑'>,<'control_file02路徑'>,<'control_file03路徑'> scope=spfile;`
 5. `shutdown immediate`
 6. `startup`
 7. `create pfile from spfile`
