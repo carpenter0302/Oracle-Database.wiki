@@ -20,6 +20,10 @@ sys 帳號當範例<br>
 `shutdown immediate` : 立即中止所有sessions，強制關閉資料庫<br>
 `column <欄位名稱> format A50;` : 限定這欄位只能50字元就換行，之後select一目了然。要先下這指令再下select。
 ## Oracle 常用SQL
+* 查詢linux有哪些instance
+
+`ps -ef | grep pmon`
+
 * 查詢目前在哪一個instance
 
 `select instance_name,status from v$instance;`
