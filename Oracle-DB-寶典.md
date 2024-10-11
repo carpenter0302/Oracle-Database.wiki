@@ -16,13 +16,13 @@ sys 帳號當範例<br>
 * sqlplus system as <service名稱>
 
 ## Oracle 開關機指令
-### 分為三步驟
+### 開機分為三步驟
 `startup nomount`<br>
 `alter database mount`<br>
 `alter database open`<br>
 ### 可簡化成
 `startup` : 啟動資料庫。
-
+### 關機
 `shutdown normal` : 在關閉資料庫前會等連線的sessions自己斷開連線<br>
 `shutdown immediate` : 立即中止所有sessions，強制關閉資料庫<br>
 `column <欄位名稱> format A50;` : 限定這欄位只能50字元就換行，之後select一目了然。要先下這指令再下select。
