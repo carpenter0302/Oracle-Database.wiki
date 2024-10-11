@@ -16,11 +16,11 @@ sys 帳號當範例<br>
 * sqlplus system as <service名稱>
 
 ## Oracle 開關機指令
-分為三步驟<br>
+### 分為三步驟
 `startup nomount`<br>
 `alter database mount`<br>
 `alter database open`<br>
-可簡化成<br>
+### 可簡化成
 `startup` : 啟動資料庫。
 
 `shutdown normal` : 在關閉資料庫前會等連線的sessions自己斷開連線<br>
