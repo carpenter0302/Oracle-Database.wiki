@@ -32,9 +32,13 @@ Oracle一開始就會有許多的使用者帳號，為了安全性，SYS、SYSTE
 `sqlplus <新帳號>/<密碼>@efgp16`
 
 ## Schema 常用指令
-* 查看帳號的相關資訊(例如:名稱、所屬的tablespace...等)
+* 查看帳號的相關資訊(例如:名稱、狀態、所屬的tablespace...等)
 
 `select * from sys.dba_users;`
+* 解鎖帳號
+
+`alter user <名稱> account unlock;`
 * 查看帳號下的 table
 
 `select table_name from sys.dba_tables where owner = <'帳號'>;`
+
