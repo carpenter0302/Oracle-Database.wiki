@@ -12,14 +12,15 @@
 6. `startup`
 7. `create pfile from spfile`
 ## PFILE/SPFILE 
+PFILE 和 SPFILE 是兩種類型的參數文件，都是負責管理資料庫的初始化參數設定，主要功能是高速資料庫如何啟動和運行。
 ### PFILE
-* 當DB啟動時，需要一個初始化參數設定檔來指定各種配置得參數。
+* 是一個普通文本文件，可供使用者讀取。
 * 通常命名為init<DB_Name>.ora。
-* 可編輯，修改後須重啟才能生效。
+* 可編輯，修改後須重啟才能生效，動態修改(例如`ALTER SYSTEM`語句)不會寫入 PFILE。
 ### SPFILE
-* 允許DB運作時更改參數值，能使管理和調整參數更靈活和方便。
+* binary file，沒辦法用文字編輯器讀取修改。
 * 通常命名為 spfile<DB_Name>.ora。
-* binary file，需使用Oracle提供的特殊指令來修改 SPFILE 中的參數。
+* 允許DB運作時更改參數值，能使管理和調整參數更靈活和方便，支持`ALTER SYSTEM`，且可以透過`SCOPE`選擇變更範圍。
 ### PFILE 和 SPFILE 對比
 * SPFILE提供更好的靈活性，所以用在正式環境比較適合。PFILE因為可以編輯能夠調整內容，所以用在測試環境比較適合。
 * Oracle啟動時，會先找SPFILE，找不到才找PFILE，然後透過SPFILE同步更新所有Control File。
