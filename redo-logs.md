@@ -14,8 +14,10 @@
 
 ### 相關指令
 * 檢視 log 儲存在哪裡
+
 `archive log list;`
 * 對當前 logs 進行手動歸檔
+
 `alter system archive log current;`
 
 
