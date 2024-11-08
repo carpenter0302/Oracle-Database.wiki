@@ -9,8 +9,7 @@
 * archivelog 會執行 online redo logs 存檔，因此舊資料不會被覆蓋，像 SQL Server 的完整復原模式，能進行特定時間的還原
 
 ## 歸檔 (Archive) 介紹
-指將已經使用過的 redo logs 的副本保存到指定的歸檔位置
-
+* 指將已經使用過的 redo logs 的副本保存到指定的歸檔位置，這段過程在 archivelog 模式下自動執行。
 
 
 
