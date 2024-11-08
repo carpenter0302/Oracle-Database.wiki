@@ -14,9 +14,9 @@
 ## PFILE/SPFILE 
 PFILE 和 SPFILE 是兩種類型的參數文件，都是負責管理資料庫的初始化參數設定，主要功能是高速資料庫如何啟動和運行。
 ### PFILE
-* 是一個普通文本文件，可供使用者讀取。
+* 是一個普通文本文件，可供使用者讀取和編輯。
 * 通常命名為init<DB_Name>.ora。
-* 可編輯，修改後須重啟才能生效，動態修改(例如`ALTER SYSTEM`語句)不會寫入 PFILE。
+* 對於用來修改系統參數的語句(例如:`ALTER SYSTEM`)，只會影響當前 session，重啟後會失效。
 * 使用方式:`STARTUP PFILE = <路徑>`。
 ### SPFILE
 * binary file，沒辦法用文字編輯器讀取修改。
