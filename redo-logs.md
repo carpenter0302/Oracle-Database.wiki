@@ -20,11 +20,12 @@
 * 檢視 redo logs 歸檔的路徑
 
 `archive log list;`
+* 修改歸檔的路徑
+
+`alter system set log_archive_dest = '<路徑>';`
 * 對當前 logs 進行手動歸檔
 
 `alter system archive log current;`
-
-
 
 ## Multiplexing redo logs 指令
 
