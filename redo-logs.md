@@ -10,10 +10,14 @@
 
 ## 歸檔 (Archive) 
 ### 介紹
-* 指將已經使用過的 redo logs 的副本保存到指定的歸檔位置，這段過程在 archivelog 模式下自動執行。
+* 指將已經寫滿的 redo logs 的副本保存到指定的歸檔位置，這段過程在 archivelog 模式下自動執行。
+### 運作方式
+1.在 archivelog 模式下當一個 redo logs 被填滿後，Oracle 會觸發日誌切換，開始使用下一個 redo logs<br>
+2.被填滿的 redo logs 會被歸檔，將其保存在歸檔路徑<br>
+3.歸檔的 redo logs 可供日後進行 recovery
 
 ### 相關指令
-* 檢視 log 儲存在哪裡
+* 檢視 redo logs 歸檔的路徑
 
 `archive log list;`
 * 對當前 logs 進行手動歸檔
