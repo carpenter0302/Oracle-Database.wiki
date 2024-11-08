@@ -21,8 +21,9 @@ PFILE 和 SPFILE 是兩種類型的參數文件，都是負責管理資料庫的
 * binary file，沒辦法用文字編輯器讀取修改。
 * 通常命名為 spfile<DB_Name>.ora。
 * 允許DB運作時更改參數值，能使管理和調整參數更靈活和方便，支援`ALTER SYSTEM`，且可以透過`SCOPE`選擇變更範圍。
-> > `SCOPE=MOMERY`
-> `SCOPE=SPFILE`
+> `SCOPE=MOMERY`:變更只會作用於當前 session，不保存到 SPFILE<br>
+> `SCOPE=SPFILE`:變更只寫入 SPFILE，重啟後生效<br>
+> `SCOPE=BOTH`
 ### PFILE 和 SPFILE 對比
 * SPFILE提供更好的靈活性，所以用在正式環境比較適合。PFILE因為可以編輯能夠調整內容，所以用在測試環境比較適合。
 * Oracle啟動時，會先找SPFILE，找不到才找PFILE，然後透過SPFILE同步更新所有Control File。
