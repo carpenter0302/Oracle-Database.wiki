@@ -8,8 +8,15 @@
 * noarchivelog 不會執行 online redo logs 存檔，因此當所有 member 寫滿時，新的資料將會從 member1 開始寫並覆蓋之前寫的資料，noarchivelog 像 SQL Server 的簡單復原模式，只能從完整備份復原
 * archivelog 會執行 online redo logs 存檔，因此舊資料不會被覆蓋，像 SQL Server 的完整復原模式，能進行特定時間的還原
 
-## 歸檔 (Archive) 介紹
+## 歸檔 (Archive) 
+### 介紹
 * 指將已經使用過的 redo logs 的副本保存到指定的歸檔位置，這段過程在 archivelog 模式下自動執行。
+
+### 相關指令
+* 檢視 log 儲存在哪裡
+`archive log list;`
+* 對當前 logs 進行手動歸檔
+`alter system archive log current;`
 
 
 
@@ -27,13 +34,11 @@
 * log mode 轉換，從 noarchivelog >>> archivelog 為例
 
 1. `shutdown immediate;`
-2. 開啟instance掛載DB，但不要 open<br>
-`startup mount;`<br>
+2. `startup mount;`
 3. `alter database archivelog;`
 4. `alter database open;`
 5. `select log_mode from v$database;`
-6. 檢視 log 儲存在哪裡<br>
-`archive log list;`<br>
+6. `archive log list;`
 7. 把目前的 log file 強制做備份並switch 下一個 logfile <br>
 `alter system switch logfile;`<br>
 
