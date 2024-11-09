@@ -33,6 +33,7 @@ PFILE 和 SPFILE 是兩種類型的參數文件，都是負責管理資料庫的
 ### 如何修改 SPFILE (兩種方式)
 ### 1. 使用 `ALTER SYSTEM SET` 修改參數
 * 舉例:將 DB_CACHE_SIZE 的值改為 1024M，並將更改保存至 SPFILE 中：
+
 `ALTER SYSTEM SET DB_CACHE_SIZE = 1024M SCOPE=SPFILE;`
 ### 2. 從 SPFILE 轉換為 PFILE，手動編輯後再轉換回 SPFILE
 在某些情況下，可能需要一次性修改多個參數，就透過轉換方式。
