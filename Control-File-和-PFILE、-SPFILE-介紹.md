@@ -44,9 +44,9 @@ PFILE 和 SPFILE 是兩種類型的參數文件，都是負責管理資料庫的
 * 找尋 control_files
 
 `show parameter control_files;` <br>
-* 找尋 spfile
+* 檢查哪些參數是在 SPFILE 中設置的：
 
-`show parameter spfile;`<br>
+`SHOW PARAMETER;`<br>
 * 查詢有幾個controlfile
 
 `select name from v$controlfile;`<br>
