@@ -31,10 +31,10 @@ PFILE 和 SPFILE 是兩種類型的參數文件，都是負責管理資料庫的
 * Oracle啟動時，會先找SPFILE，找不到才找PFILE，然後透過SPFILE同步更新所有Control File。
 * 當想要讀取 SPFILE，能透過指令讓 SPFILE 轉換成 PFILE。
 ### 如何修改 SPFILE
-1. 使用 `ALTER SYSTEM SET` 修改參數
+### 1. 使用 `ALTER SYSTEM SET` 修改參數
 * 將 DB_CACHE_SIZE 的值改為 1024M，並將更改保存至 SPFILE 中：
 `ALTER SYSTEM SET DB_CACHE_SIZE = 1024M SCOPE=SPFILE;`
-2. 從 SPFILE 轉換為 PFILE，手動編輯後再轉換回 SPFILE
+### 2. 從 SPFILE 轉換為 PFILE，手動編輯後再轉換回 SPFILE
 ## 相關指令
 * 找尋 control_files
 
