@@ -32,9 +32,14 @@ PFILE 和 SPFILE 是兩種類型的參數文件，都是負責管理資料庫的
 * 當想要讀取 SPFILE，能透過指令讓 SPFILE 轉換成 PFILE。
 ### 如何修改 SPFILE
 ### 1. 使用 `ALTER SYSTEM SET` 修改參數
-* 將 DB_CACHE_SIZE 的值改為 1024M，並將更改保存至 SPFILE 中：
+* 舉例:將 DB_CACHE_SIZE 的值改為 1024M，並將更改保存至 SPFILE 中：
 `ALTER SYSTEM SET DB_CACHE_SIZE = 1024M SCOPE=SPFILE;`
 ### 2. 從 SPFILE 轉換為 PFILE，手動編輯後再轉換回 SPFILE
+在某些情況下，可能需要一次性修改多個參數，就透過轉換方式。
+1. 將 SPFILE 轉換為 PFILE：`CREATE PFILE = '/path/to/pfile.ora' FROM SPFILE;`
+2. 編輯 PFILE： 打開生成的 PFILE 文件 (/path/to/pfile.ora) 並修改所需的參數值。
+3. 將修改後的 PFILE 轉換回 SPFILE：`CREATE SPFILE FROM PFILE = '/path/to/pfile.ora';`
+4. 重啟資料庫
 ## 相關指令
 * 找尋 control_files
 
@@ -42,9 +47,6 @@ PFILE 和 SPFILE 是兩種類型的參數文件，都是負責管理資料庫的
 * 找尋 spfile
 
 `show parameter spfile;`<br>
-* SPFILE 轉換成 PFILE
-
-`create PFILE from SPFILE;`<br>
 * 查詢有幾個controlfile
 
 `select name from v$controlfile;`<br>
