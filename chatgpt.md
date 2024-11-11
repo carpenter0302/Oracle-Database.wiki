@@ -1,4 +1,4 @@
-oracle備份
+在oracle資料庫中，先做一次備份，完成後把其中一筆資料update成錯的，再做資料庫還原，但還原出來的資料還是錯誤資料，以下是我下的指令，哪裡錯了?以及指令該怎麼修改
 
 1.備份
 run {
@@ -29,8 +29,3 @@ RESTORE DATABASE;
 RECOVER DATABASE;
 }
 alter database open;
-
-問題:還原完後SELECT完後還是錯誤的資料
-
-
-
