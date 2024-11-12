@@ -40,9 +40,9 @@ startup nomount;<br>
 alter database mount;<br>
 run {<br>
     set until scn 123456;  -- 將 SCN 設置為備份時的 SCN<br>
-`   RESTORE DATABASE;<br>
+   RESTORE DATABASE;<br>
    RECOVER DATABASE;<br>
 }<br>
-`alter database open resetlogs;`<br>
+alter database open resetlogs;<br>
 ### 當執行了 SET UNTIL SCN 非完整恢復（不包含所有日誌的恢復）後，Oracle 資料庫必須以 RESETLOGS 模式開啟，以重新初始化聯機日誌並重置日誌序號。
 
