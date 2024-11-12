@@ -34,13 +34,15 @@ alter database open;
 ### 因為缺乏使用還原點（restore point）或還原至特定時間點的步驟，這可以通過 TIME 或 SCN 指定恢復目標。
 
 
-`shutdown immediate;
-startup nomount;
-alter database mount;
-run {
-    set until scn 123456;  -- 將 SCN 設置為備份時的 SCN
-    RESTORE DATABASE;
-    RECOVER DATABASE;
-}
-alter database open resetlogs;
+`shutdown immediate;<br>
+startup nomount;<br>
+alter database mount;<br>
+run {<br>
+    set until scn 123456;  -- 將 SCN 設置為備份時的 SCN<br>
+    RESTORE DATABASE;<br>
+    RECOVER DATABASE;<br>
+}<br>
+alter database open resetlogs;<br>
 `
+### 當執行了 SET UNTIL SCN 非完整恢復（不包含所有日誌的恢復）後，Oracle 資料庫必須以 RESETLOGS 模式開啟，以重新初始化聯機日誌並重置日誌序號。
+
