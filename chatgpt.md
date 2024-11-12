@@ -32,3 +32,15 @@ alter database open;
 
 
 ### 因為缺乏使用還原點（restore point）或還原至特定時間點的步驟，這可以通過 TIME 或 SCN 指定恢復目標。
+
+
+`shutdown immediate;
+startup nomount;
+alter database mount;
+run {
+    set until scn 123456;  -- 將 SCN 設置為備份時的 SCN
+    RESTORE DATABASE;
+    RECOVER DATABASE;
+}
+alter database open resetlogs;
+`
