@@ -35,6 +35,7 @@ alter database open;
 
 
 `shutdown immediate;<br>
+
 startup nomount;<br>
 alter database mount;<br>
 run {<br>
