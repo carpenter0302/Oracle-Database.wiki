@@ -46,3 +46,21 @@ run {<br>
 alter database open resetlogs;<br>
 ### 當執行了 SET UNTIL SCN 非完整恢復（不包含所有日誌的恢復）後，Oracle 資料庫必須以 RESETLOGS 模式開啟，以重新初始化聯機日誌並重置日誌序號。
 
+
+
+
+
+觀念1 :
+archivelog 之所以能用 restore，是因為 redo log 寫滿後歸檔就會變成 archivelog ，而archivelog 已經是一個實體文件 (在 linux 路徑上的一個文件)。
+recover 使用還在 redo log  中的資料
+
+觀念2 :
+當做非完全復原時，也就是有指定時間或scn，開啟資料庫alter database open 需要再加  resetlogs
+所以當跑以下這一段
+run{
+restore database;
+recover database;
+}
+就不能加 resetlogs，對嗎?因為那一段是完全復原，也因為是完全復原，舊的 log 沒有跑掉，所以不用再做一次完整備份
+
+
