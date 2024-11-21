@@ -9,7 +9,7 @@
 3. Buffer Cache : 佔有最大的記憶體空間，負責存放暫時從資料檔案讀取的資料，能加速 input/output。
 4. Redo Log Buffer : Redo Logs 是 DB 變動更改的資訊，也就是當執行 update/insert/delete 時，DB會將這些操作生成相對應的log，藉此保障一致性。當DB有操作變動時，這些操作就會被寫入 Redo Log Buffer 中。
 ### * Background process 會互相協調合作管理 DB 各個面向，確保運作正常
-1. Process Monitor : 程序執行失敗時，負責復原程序並退回進行中的交易，清理閒置的sessions以及解鎖上鎖(Lock)的物件。
+1. Process Monitor : 程序執行失敗時，負責復原程序並退回進行中的交易，清理閒置的 sessions 以及解鎖上鎖(Lock)的物件。
 2. System Monitor : DB 故障時，執行 Instance 的復原，也會清理與失敗程序相關的記憶體空間和CPU資源。總之跟segment/extent相關的管理都是SMON負責。
 3. Database Writer : 定期將 Buffer Cache 暫存的資料寫入磁碟裡的 Data Files。
 4. Log Writer : 將重做的 DB 活動紀錄從 Redo Log Buffer 寫入磁碟裡的 Online Redo Log。
