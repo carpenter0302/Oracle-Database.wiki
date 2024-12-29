@@ -1,3 +1,4 @@
+# 搬移datafile
 1. 確認資料檔案的當前位置
 在搬移之前，先查詢資料檔案的位置：
 SELECT file_name, tablespace_name
