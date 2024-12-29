@@ -40,3 +40,18 @@ ALTER TABLESPACE users ONLINE;
 SELECT file_name, tablespace_name
 FROM dba_data_files
 WHERE file_name LIKE '/u02/oracle/data%';
+
+# 搬移spfile
+1. 查看目前 SPFILE 的路徑：
+SHOW PARAMETER spfile;
+2. SHUTDOWN IMMEDIATE;
+3. 將 SPFILE 移動到新路徑
+mv /u01/app/oracle/product/19c/dbs/spfileORCL.ora /u02/new_location/spfileORCL.ora
+4. 更新指向 SPFILE 的參考
+STARTUP NOMOUNT;
+CREATE PFILE='/u01/app/oracle/product/19c/dbs/initORCL.ora' FROM SPFILE='/u02/new_location/spfileORCL.ora';
+修改 PFILE 的內容，確認指向新 SPFILE 路徑：
+SPFILE='/u02/new_location/spfileORCL.ora'
+5. 啟動資料庫並確認 SPFILE 是否被正確加載：
+STARTUP;
+SHOW PARAMETER spfile;
