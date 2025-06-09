@@ -4,21 +4,18 @@ ORACLE DB 還原演練
 3.安裝 Oracle DB，創建群組與帳戶、設定環境變數，執行 silent installation，並使用rsp檔來回覆安裝過程中的設定
 4.建置 listener.ora、tnsnames.ora，並到NAS取得備份檔，透過 RMAN 指令還原資料庫
 
-MS SQL主機轉移
+MS SQL 主機轉移
+將快EOS主機上的資料庫服務轉移至最新上線的主機，過程中透過高可用性達成服務不中斷
+
+
+撰寫Stored procedure 監控各個資料庫容量
 
 
 
 
 
 
-startup nomount;<br>
-alter database mount;<br>
-run {<br>
-    set until scn 123456;  -- 將 SCN 設置為備份時的 SCN<br>
-   RESTORE DATABASE;<br>
-   RECOVER DATABASE;<br>
-}<br>
-alter database open resetlogs;<br>
+
 ### 當執行了 SET UNTIL SCN 非完整恢復（不包含所有日誌的恢復）後，Oracle 資料庫必須以 RESETLOGS 模式開啟，以重新初始化聯機日誌並重置日誌序號。
 
 
