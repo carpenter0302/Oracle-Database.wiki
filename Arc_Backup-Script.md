@@ -1,4 +1,4 @@
-#!/bin/sh
+`#!/bin/sh`
 # Purpose:     Perform RMAN backup of database to disk
 # Usage:       Change user variables as required to match your environment.
 # Created:     2014/8/29
