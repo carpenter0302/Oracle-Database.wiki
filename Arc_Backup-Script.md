@@ -1,10 +1,9 @@
 `#!/bin/sh`
-# Purpose:     Perform RMAN backup of database to disk
-# Usage:       Change user variables as required to match your environment.
-# Created:     2014/8/29
-# Updated:     2016/7/5
-#	- 2023/04/26 Removed the CTL backup
-#
+`# Purpose:     Perform RMAN backup of database to disk`
+`# Usage:       Change user variables as required to match your environment.`
+`# Created:     2014/8/29`
+`# Updated:     2016/7/5`
+`#	- 2023/04/26 Removed the CTL backup`
 
 # Init Oracle Env
 ORACLE_SID="oddmes"
