@@ -68,9 +68,9 @@ SQL >  `SELECT SEQUENCE#, TO_CHAR(FIRST_TIME,'YYYY/MM/DD HH24:MI:SS'), TO_CHAR(N
 
 ### 可能要去 NAS 上搬檔案 <br>
 [root@tpeerpdr01]# `cd /mnt/nfs_dbbak/from_tpemisep12/topprod/arclog` <br>
-[root@tpeerpdr01]# `cp TOPPROD_ARC_302893_20250428_pd3o0o2m_1_1.rman /backup/2025-04-28/` <br>
+[root@tpeerpdr01]# `cp TOPPROD_ARC_302893_20250428_pd3o0o2m_1_1.rman /backup/2025-06-17/` <br>
   <br>
-[root@tpeerpdr01]# `cp TOPPROD_ARC_302859_20250428_ob3o06g3_1_1.rman /backup/2025-04-28/` <br>
+[root@tpeerpdr01]# `cp TOPPROD_ARC_302859_20250428_ob3o06g3_1_1.rman /backup/2025-06-17/` <br>
  
 [root @tpeerpdr01]# `chown -R oracle:oinstall /backup/2025-04-28/TOP*` <br>
 
