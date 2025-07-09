@@ -54,3 +54,5 @@ RMAN >  `CATALOG START WITH ‘/backup/2025-06-17/’;` <br>
 RMAN >  `RESTORE DATABASE;` <br>
 RMAN >  `RECOVER DATABASE;` <br>
 
+### 這錯訊表示Seq 811748之前的 archivelog 都沒記錄到，導致資料庫無法一致地 open ，打開看 archivelog 的資訊確認最早的 Seq 只到 811749
+RMAN >  `LIST BACKUP OF ARCHIVELOG ALL;`<br>
