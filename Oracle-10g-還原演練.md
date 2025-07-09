@@ -43,4 +43,12 @@ RMAN >  `restore controlfile from ‘/backup/2025-06-17/TOPPROD_CTL_308493_20250
 
 ### 把資料庫處再mount起來，檢查RMAN 狀態
 RMAN >  `alter database mount;` <br>
-RMAN >  `LIST BACKUP OF DATABASE;`
+RMAN >  `LIST BACKUP OF DATABASE;` <br>
+用來檢查 catalog 或 control file 登記的備份檔是否還存在硬碟中，如果找不到檔案就標記 expired，並清除標記 expired 的資訊，不會實際動到檔案 (因為檔案已經不存在) <br>
+RMAN >  `CROSSCHECK BACKUP;` <br>
+RMAN >  `DELETE EXPIRED BACKUP;` <br>
+control file 可能沒有紀錄新的備份位置(將其他主機的rman檔搬到local)。以下指令能把 RMAN 不認識的備份登記到 catalog 中，重新識別/backup/2025-06-17下的備份檔 <br>
+RMAN >  `CATALOG START WITH ‘/backup/2025-06-17/’;` <br>
+RMAN >  `RESTORE DATABASE;` <br>
+RMAN >  `RECOVER DATABASE;` <br>
+
