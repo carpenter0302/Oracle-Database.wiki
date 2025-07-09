@@ -26,3 +26,21 @@
 RMAN >  `startup nomount;` <br>
 RMAN >  `restore spfile from ‘/backup/2025-06-17/TOPPROD_SPFILE_308494_20250617_8e3s78f8_1_1.rman’;` <br>
 RMAN >  `shutdown immediate;`
+
+### 修改spfile內容完後，能正常開啟資料庫
+SQL >  `create pfile from spfile;` <br>
+[oracle@tpeerpdr01]# `vi /opt/oracle/product/10.2.0.db_1/dbs/inittopprod.ora` <br>
++ job_queue_processes=0 <br>
+-*.local_listener=’LISTENER_TOPPROD’ <br>
+SQL >  `create spfile from pfile;`<br>
+SQL >  `startup nomount;`
+
+### 把資料庫處在 nomount 狀態，Restore Control File 
+[oracle@tpeerpdr01]# `cd /opt/oracle/oradata` <br>
+[oracle@tpeerpdr01]# `mkdir topprod` <br>
+[oracle@tpeerpdr01]# `rman target / nocatalog` <br>
+RMAN >  `restore controlfile from ‘/backup/2025-06-17/TOPPROD_CTL_308493_20250617_8d3s78f7_1_1.rman’;`
+
+### 把資料庫處再mount起來，檢查RMAN 狀態
+RMAN >  `alter database mount;` <br>
+RMAN >  `LIST BACKUP OF DATABASE;`
