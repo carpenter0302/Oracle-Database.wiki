@@ -30,8 +30,8 @@ RMAN >  `shutdown immediate;`
 ### 修改spfile內容完後，能正常開啟資料庫
 SQL >  `create pfile from spfile;` <br>
 [oracle@tpeerpdr01]# `vi /opt/oracle/product/10.2.0.db_1/dbs/inittopprod.ora` <br>
-+ job_queue_processes=0 <br>
--*.local_listener=’LISTENER_TOPPROD’ <br>
+調整 job_queue_processes=0 <br>
+刪除 *.local_listener=’LISTENER_TOPPROD’ <br>
 SQL >  `create spfile from pfile;`<br>
 SQL >  `startup nomount;`
 
