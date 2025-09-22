@@ -18,6 +18,11 @@
 1. Data Files 和 Tablespaces
 2. Local user 和 Schemas
 3. Local Temporary Tablespaces
+
+### 查看掛載在CDB底下中，所有的PDB
+`alter session set container = CDB$ROOT`<br>
+`select name, open mode from v$pdbs`<br>
+
 ## 建立新的 PDB
 都得用sys as dba才有權限，剛建好的 PDB 會處於關閉的狀況，必須open才能使用，有以下兩種方式建立
 
