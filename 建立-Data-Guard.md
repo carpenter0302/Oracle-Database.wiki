@@ -26,9 +26,9 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 在 Data Guard 架構中，每個成員的 DB_UNIQUE_NAME 必須不同，查 DB_UNIQUE_NAME <br>
 `SELECT db_unique_name, db_name, database_role FROM   v$database;` <br>
 <br>
-假設 Primary : DB_UNIQUE_NAME 叫 ORCL_PR；Standby : ORCL_SB< br>
+假設 Primary : DB_UNIQUE_NAME 叫 ORCL_PR；Standby : ORCL_SB <br>
 `ALTER SYSTEM SET LOG_ARCHIVE_CONFIG='DG_CONFIG=(ORCL_PR,ORCL_SB)' SCOPE=BOTH;`<br>
 
-**第二個參數:LOG_ARCHIVE_CONFIG**<br>
-
+**第二個參數:LOG_ARCHIVE_DEST_2**<br>
+`ALTER SYSTEM SET LOG_ARCHIVE_DEST_2= 'SERVICE=ORCL_SB LGWR SYNC AFFIRM VALID_FOR=(ONLINE_LOGFILE,PRIMARY_ROLE) DB_UNIQUE_NAME=ORCL_SB' SCOPE=BOTH;`
 
