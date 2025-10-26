@@ -19,5 +19,9 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 ## 3. 設定 tnsnames.ora / listener.ora
 日誌傳輸與 RMAN Duplicate 需要 Net 連線
 
-## 3. 初始化參數
-讓 primary 知道要把 redo log 送往誰、怎麼送
+## 4. 設定 Data Guard 初始化參數
+### [Primary]
+讓 primary 知道要把 redo log 送往誰、怎麼送<br>
+-- 在 Data Guard 架構中，每個成員的 DB_UNIQUE_NAME 必須不同，查 DB_UNIQUE_NAME <br>
+`SELECT db_unique_name, db_name, database_role FROM   v$database;` <br>
+`ALTER SYSTEM SET LOG_ARCHIVE_CONFIG='DG_CONFIG=(DB_UNIQUE_NAME_PR,DB_UNIQUE_NAME_SB)' SCOPE=BOTH;`<br>
