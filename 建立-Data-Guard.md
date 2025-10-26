@@ -6,9 +6,15 @@ Data Guard 要靠歸檔與 redo 傳輸；FORCE LOGGING 強制所有操作都要�
 
 ## 2. 建立 Standby Redo Logs（SRL）
 SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多於一個以上<br>
-
+### [Primary]
 --查看Primary 的 online redo 大小與組數<br>
 `SELECT GROUP#, BYTES/1024/1024 AS SIZE_MB FROM V$LOG ORDER BY GROUP#;`<br>
+--假設 online redo = 3 組、每組 1024MB <br>
+### [Primary] & [Standby]
+ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;
+ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;
+ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;
+ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;
 
 
 
