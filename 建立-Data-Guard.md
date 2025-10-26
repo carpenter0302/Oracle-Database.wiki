@@ -9,8 +9,8 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 ### [Primary]
 --查看Primary 的 online redo 大小與組數<br>
 `SELECT GROUP#, BYTES/1024/1024 AS SIZE_MB FROM V$LOG ORDER BY GROUP#;`<br>
---假設 online redo = 3 組、每組 1024MB <br>
 ### [Primary] & [Standby]
+--假設 online redo = 3 組、每組 1024MB <br>
 `ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;`<br>
 `ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;`<br>
 `ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;`<br>
