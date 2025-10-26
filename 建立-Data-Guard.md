@@ -1,7 +1,6 @@
 ## 1.  開啟 Archivelog/Force logging
 Data Guard 要靠歸檔與 redo 傳輸；FORCE LOGGING 強制所有操作都要產生 redo，確保一致性
 ### [Primary]
---Force logging <br>
 `ALTER DATABASE FORCE LOGGING;`
 
 
