@@ -7,10 +7,10 @@ Data Guard 要靠歸檔與 redo 傳輸；FORCE LOGGING 強制所有操作都要�
 ## 2. 建立 Standby Redo Logs（SRL）
 SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多於一個以上<br>
 ### [Primary]
---查看Primary 的 online redo 大小與組數<br>
+查看Primary 的 online redo 大小與組數<br>
 `SELECT GROUP#, BYTES/1024/1024 AS SIZE_MB FROM V$LOG ORDER BY GROUP#;`<br>
 ### [Primary] & [Standby]
---假設 online redo = 3 組、每組 1024MB <br>
+假設 online redo = 3 組、每組 1024MB <br>
 `ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;`<br>
 `ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;`<br>
 `ALTER DATABASE ADD STANDBY LOGFILE SIZE 1024M;`<br>
@@ -23,12 +23,12 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 讓 primary 知道要把 redo log 送往誰、怎麼送<br>
 ### [Primary]
 **第一個參數:LOG_ARCHIVE_CONFIG** <br>
--- 在 Data Guard 架構中，每個成員的 DB_UNIQUE_NAME 必須不同，查 DB_UNIQUE_NAME <br>
+在 Data Guard 架構中，每個成員的 DB_UNIQUE_NAME 必須不同，查 DB_UNIQUE_NAME <br>
 `SELECT db_unique_name, db_name, database_role FROM   v$database;` <br>
 <br>
---假設 Primary : DB_UNIQUE_NAME 叫 ORCL_PR；Standby : ORCL_SB< br>
+假設 Primary : DB_UNIQUE_NAME 叫 ORCL_PR；Standby : ORCL_SB< br>
 `ALTER SYSTEM SET LOG_ARCHIVE_CONFIG='DG_CONFIG=(ORCL_PR,ORCL_SB)' SCOPE=BOTH;`<br>
 
-**第二個參數:LOG_ARCHIVE_CONFIG **<br>
+**第二個參數:LOG_ARCHIVE_CONFIG**<br>
 
 
