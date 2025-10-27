@@ -42,7 +42,7 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 `ALTER SYSTEM SET FAL_SERVER=ORCL_SB SCOPE=BOTH;`<br>
 
 ## 5. 準備 Standby 的 spfile
-修改在 Primary 產生的 pfile，給 Standby 做使用<br>
+調整在 Primary 產生的 pfile 內容，並複製至 Standby 做使用<br>
 ### [Primary]
 `CREATE PFILE='/tmp/initORCL_SB.ora' FROM SPFILE;`<br>
 -- 編輯裡面至少要有：<br>
@@ -51,3 +51,27 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 -- CONTROL_FILES=/u03/oradata/ORCL/control01.ctl （或使用 OMF）<br>
 -- STANDBY_FILE_MANAGEMENT=AUTO<br>
 -- 若路徑不同，加入 *_FILE_NAME_CONVERT<br>
+
+## 6. 用 RMAN「從 Primary 直接複製」建 Standby
+### [Standby]
+`export ORACLE_SID=<standby_sid>` <br>
+`sqlplus / as sysdba` <br>
+`STARTUP NOMOUNT PFILE='/tmp/initORCL_SB.ora';` <br>
+`EXIT` <br>
+`RMAN target` <br>
+`DUPLICATE TARGET DATABASE FOR STANDBY FROM ACTIVE DATABASE` <br>
+  `DORECOVER` <br>
+  `SPFILE` <br>
+    SET DB_UNIQUE_NAME='ORCL_SB'
+    SET CONTROL_FILES='/u03/oradata/ORCL/control01.ctl'
+    SET STANDBY_FILE_MANAGEMENT='AUTO'
+    SET LOG_ARCHIVE_CONFIG='DG_CONFIG=(ORCL_PR,ORCL_SB)'
+    SET FAL_SERVER='ORCL_PR'
+    SET FAL_CLIENT='ORCL_SB'
+    SET DB_FILE_NAME_CONVERT='/u02/oradata/ORCL','/u03/oradata/ORCL'
+    SET LOG_FILE_NAME_CONVERT='/u02/oradata/ORCL','/u03/oradata/ORCL'
+  NOFILENAMECHECK;
+
+
+
+
