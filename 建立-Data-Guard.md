@@ -40,3 +40,14 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 
 **第五個參數:FAL_SERVER**<br>
 `ALTER SYSTEM SET FAL_SERVER=ORCL_SB SCOPE=BOTH;`<br>
+
+## 5. 準備 Standby 的 spfile
+修改在 Primary 產生的 pfile，給 Standby 做使用<br>
+### [Primary]
+`CREATE PFILE='/tmp/initORCL_SB.ora' FROM SPFILE;`<br>
+-- 編輯裡面至少要有：<br>
+-- DB_NAME=ORCL<br>
+-- DB_UNIQUE_NAME=ORCL_SB<br>
+-- CONTROL_FILES=/u03/oradata/ORCL/control01.ctl （或使用 OMF）<br>
+-- STANDBY_FILE_MANAGEMENT=AUTO<br>
+-- 若路徑不同，加入 *_FILE_NAME_CONVERT<br>
