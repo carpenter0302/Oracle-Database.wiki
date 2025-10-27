@@ -53,6 +53,7 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 -- 若路徑不同，加入 *_FILE_NAME_CONVERT<br>
 
 ## 6. 用 RMAN「從 Primary 直接複製」建 Standby
+RMAN 透過主庫連線把資料檔、控制檔複製到備庫，建立備庫的 spfile，並把資料庫放在 MOUNT 並可恢復 的狀態。
 ### [Standby]
 `export ORACLE_SID=<standby_sid>` <br>
 `sqlplus / as sysdba` <br>
@@ -62,15 +63,15 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 `DUPLICATE TARGET DATABASE FOR STANDBY FROM ACTIVE DATABASE` <br>
 `  DORECOVER` <br>
 `  SPFILE` <br>
-    SET DB_UNIQUE_NAME='ORCL_SB'
-    SET CONTROL_FILES='/u03/oradata/ORCL/control01.ctl'
-    SET STANDBY_FILE_MANAGEMENT='AUTO'
-    SET LOG_ARCHIVE_CONFIG='DG_CONFIG=(ORCL_PR,ORCL_SB)'
-    SET FAL_SERVER='ORCL_PR'
-    SET FAL_CLIENT='ORCL_SB'
-    SET DB_FILE_NAME_CONVERT='/u02/oradata/ORCL','/u03/oradata/ORCL'
-    SET LOG_FILE_NAME_CONVERT='/u02/oradata/ORCL','/u03/oradata/ORCL'
-  NOFILENAMECHECK;
+`    SET DB_UNIQUE_NAME='ORCL_SB'`<br>
+`    SET CONTROL_FILES='/u03/oradata/ORCL/control01.ctl'`<br>
+`    SET STANDBY_FILE_MANAGEMENT='AUTO'`<br>
+`    SET LOG_ARCHIVE_CONFIG='DG_CONFIG=(ORCL_PR,ORCL_SB)'`<br>
+`    SET FAL_SERVER='ORCL_PR'`<br>
+`    SET FAL_CLIENT='ORCL_SB'`<br>
+`    SET DB_FILE_NAME_CONVERT='/u02/oradata/ORCL','/u03/oradata/ORCL'`<br>
+`    SET LOG_FILE_NAME_CONVERT='/u02/oradata/ORCL','/u03/oradata/ORCL'`<br>
+`  NOFILENAMECHECK`;
 
 
 
