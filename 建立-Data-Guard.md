@@ -60,8 +60,8 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 `EXIT` <br>
 `RMAN target` <br>
 `DUPLICATE TARGET DATABASE FOR STANDBY FROM ACTIVE DATABASE` <br>
-  `DORECOVER` <br>
-  `SPFILE` <br>
+`  DORECOVER` <br>
+`  SPFILE` <br>
     SET DB_UNIQUE_NAME='ORCL_SB'
     SET CONTROL_FILES='/u03/oradata/ORCL/control01.ctl'
     SET STANDBY_FILE_MANAGEMENT='AUTO'
