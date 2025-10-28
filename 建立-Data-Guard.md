@@ -59,7 +59,7 @@ RMAN 透過主庫連線把資料檔、控制檔複製到備庫，建立備庫的
 `sqlplus / as sysdba` <br>
 `STARTUP NOMOUNT PFILE='/tmp/initORCL_SB.ora';` <br>
 `EXIT` <br>
-`RMAN target` <br>
+`RMAN TARGET sys@ORCL_PR AUXILIARY sys@ORCL_SB` <br>
 `DUPLICATE TARGET DATABASE FOR STANDBY FROM ACTIVE DATABASE` <br>
 `  DORECOVER` <br>
 `  SPFILE` <br>
