@@ -42,7 +42,7 @@ SRL = 備援角色在用的 redo 檔，要比 Primary 的 online redo group 多�
 `ALTER SYSTEM SET FAL_SERVER=ORCL_SB SCOPE=BOTH;`<br>
 
 ## 5. 準備 Standby 的 spfile
-調整在 Primary 產生的 pfile 內容，並複製至 Standby 做使用<br>
+調整在 Primary 產生的 pfile 內容，並複製丟至 Standby<br>
 ### [Primary]
 `CREATE PFILE='/tmp/initORCL_SB.ora' FROM SPFILE;`<br>
 -- 編輯裡面至少要有：<br>
