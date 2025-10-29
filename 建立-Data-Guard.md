@@ -1,11 +1,6 @@
 ## 0. 前置作業
-### [Primary]
-DB_NAME=ORCL，DB_UNIQUE_NAME=ORCL_PR<br>
-
-### [Standby]
-DB_NAME=ORCL，DB_UNIQUE_NAME=ORCL_SB<br>
-
 * 主備能互相用 tnsping
+* Primary 與 Standby 的 DB_NAME 必須相同，DB_UNIQUE_NAME 必須不相同
 
 ## 1.  開啟 Archivelog/Force logging
 Data Guard 要靠歸檔與 redo 傳輸；FORCE LOGGING 強制所有操作都要產生 redo，確保一致性
